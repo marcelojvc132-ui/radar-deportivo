@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Radar Deportivo — En Vivo</title>
+  <title>Súper Radar — NBA y NCAA</title>
   <style>
     * { box-sizing: border-box; font-family: Arial, sans-serif; }
     body { margin: 0; background: #0b1120; color: #f8fafc; }
     .app-layout { display: flex; min-height: 100vh; }
 
     .sidebar {
-      width: 230px;
+      width: 215px;
       background: #0f172a;
       border-right: 1px solid #26334d;
-      padding: 18px 14px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -35,9 +35,9 @@
       background: #131c31;
       color: #cbd5e1;
       border: 1px solid #26334d;
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
       display: flex;
@@ -75,7 +75,7 @@
       background: #0b1120;
       border: 1px solid #26334d;
       border-radius: 10px;
-      padding: 8px;
+      padding: 7px;
       margin-top: -2px;
       margin-bottom: 4px;
     }
@@ -86,7 +86,7 @@
       background: transparent;
       color: #94a3b8;
       border: 1px solid transparent;
-      padding: 7px 10px;
+      padding: 6px 9px;
       border-radius: 7px;
       font-size: 12px;
       font-weight: bold;
@@ -114,164 +114,218 @@
     }
     .punto-vivo.activo { display: inline-block; }
 
-    .main-wrap { flex: 1; padding: 20px; min-width: 0; }
-    .container { max-width: 1120px; margin: 0 auto; }
-    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-    h1 { margin: 0; font-size: 24px; }
-    .sub { color: #94a3b8; margin: 4px 0 0; font-size: 13px; }
+    .main-wrap { flex: 1; padding: 16px; min-width: 0; }
+    .container { max-width: 1380px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    h1 { margin: 0; font-size: 21px; }
+    .sub { color: #94a3b8; margin: 3px 0 0; font-size: 12px; }
     .acciones-top { display: flex; gap: 8px; flex-wrap: wrap; }
-    button { padding: 10px 14px; border-radius: 8px; border: none; font-size: 13px; font-weight: bold; cursor: pointer; }
+    button { padding: 8px 12px; border-radius: 8px; border: none; font-size: 12px; font-weight: bold; cursor: pointer; }
     .btn-refresh { background: #16a34a; color: #fff; }
     .btn-auto-on { background: #0284c7; color: #fff; }
     .btn-auto-off { background: #475569; color: #fff; }
-    .btn-sec { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 7px 12px; font-size: 12px; }
-    .btn-danger { background: #7f1d1d; color: #fecaca; padding: 7px 12px; font-size: 12px; }
+    .btn-sec { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 6px 10px; font-size: 11px; }
+    .btn-danger { background: #7f1d1d; color: #fecaca; padding: 6px 10px; font-size: 11px; }
 
-    .panel-control { background: #131c31; border: 1px solid #26334d; border-radius: 12px; padding: 14px; margin-bottom: 16px; }
-    .tabs-estado { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #26334d; }
-    .tab-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+    .panel-control { background: #131c31; border: 1px solid #26334d; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .tabs-estado { display: flex; gap: 6px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #26334d; }
+    .tab-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 6px 12px; border-radius: 18px; font-size: 12px; font-weight: bold; }
     .tab-btn.activo { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
     .tab-btn.vivo-tab.activo { background: #ef4444; color: #fff; border-color: #ef4444; }
     .tab-btn.hist-tab.activo { background: #a855f7; color: #fff; border-color: #a855f7; }
-    .filtros-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
-    select, input { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 13px; }
-    .estado-barra { color: #94a3b8; font-size: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .seccion { margin-bottom: 26px; }
-    .seccion-titulo { font-size: 16px; font-weight: bold; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; color: #e2e8f0; }
-    .pill-count { background: #1e293b; border: 1px solid #334155; padding: 2px 9px; border-radius: 12px; font-size: 12px; color: #94a3b8; }
+    .filtros-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+    select, input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 12px; }
 
-    .panel-combinadas { display: none; background: #172033; border: 1px solid #eab308; border-radius: 12px; padding: 16px; margin-bottom: 22px; }
+    .estado-barra { color: #94a3b8; font-size: 11px; margin-bottom: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .seccion { margin-bottom: 20px; }
+    .seccion-titulo { font-size: 15px; font-weight: bold; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; color: #e2e8f0; }
+    .pill-count { background: #1e293b; border: 1px solid #334155; padding: 2px 8px; border-radius: 12px; font-size: 11px; color: #94a3b8; }
+
+    .panel-combinadas { display: none; background: #172033; border: 1px solid #eab308; border-radius: 10px; padding: 14px; margin-bottom: 18px; }
     .panel-combinadas.activo { display: block; }
-    .panel-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .panel-titulo { font-size: 16px; font-weight: bold; color: #facc15; margin: 0; }
-    .panel-sub { font-size: 12px; color: #cbd5e1; margin: 4px 0 0; }
-    .btn-cerrar { background: #334155; color: #f8fafc; padding: 7px 12px; font-size: 12px; }
-    .grid-comb { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-    .comb-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px; }
-    .comb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .comb-tag { font-size: 11px; font-weight: bold; color: #94a3b8; }
-    .comb-pct { font-size: 20px; font-weight: bold; color: #4ade80; }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .panel-titulo { font-size: 15px; font-weight: bold; color: #facc15; margin: 0; }
+    .panel-sub { font-size: 11px; color: #cbd5e1; margin: 3px 0 0; }
+    .btn-cerrar { background: #334155; color: #f8fafc; padding: 6px 10px; font-size: 11px; }
+    .grid-comb { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .comb-card { background: #0f172a; border: 1px solid #334155; border-radius: 9px; padding: 11px; }
+    .comb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .comb-tag { font-size: 10px; font-weight: bold; color: #94a3b8; }
+    .comb-pct { font-size: 17px; font-weight: bold; color: #4ade80; }
     .comb-pct.meta-alta { color: #facc15; }
-    .pata { border-top: 1px solid #1e293b; padding-top: 8px; margin-top: 8px; font-size: 13px; }
+    .pata { border-top: 1px solid #1e293b; padding-top: 6px; margin-top: 6px; font-size: 12px; }
     .pata-partido { font-weight: bold; color: #f8fafc; }
-    .pata-detalle { color: #94a3b8; font-size: 12px; margin-top: 2px; display: flex; justify-content: space-between; }
+    .pata-detalle { color: #94a3b8; font-size: 11px; margin-top: 2px; display: flex; justify-content: space-between; }
     .pata-pct { color: #38bdf8; font-weight: bold; }
 
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
-    .card { background: #131c31; border: 1px solid #26334d; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card.en-vivo { border-color: rgba(239, 68, 68, 0.55); }
-    .meta { color: #94a3b8; font-size: 12px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .liga-pill { padding: 2px 7px; border-radius: 5px; font-weight: bold; font-size: 11px; margin-right: 5px; }
-    .liga-nba { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
-    .liga-ncaa { background: rgba(251, 146, 60, 0.18); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.35); }
-    .badge-vivo { background: #dc2626; color: #fff; padding: 2px 7px; border-radius: 6px; font-weight: bold; font-size: 11px; }
-    .badge-hoy { background: #0284c7; color: #fff; padding: 2px 7px; border-radius: 6px; font-weight: bold; font-size: 11px; }
-    .badge-prox { background: #475569; color: #fff; padding: 2px 7px; border-radius: 6px; font-weight: bold; font-size: 11px; }
-    .partido { font-size: 16px; font-weight: bold; margin-bottom: 4px; }
-
-    .estimado-box {
-      background: rgba(56, 189, 248, 0.09);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      color: #bae6fd;
+    /* Tickers compactos, claros y legibles (hasta 4 en fila en escritorio) */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
     }
-    .estimado-top {
+    @media (max-width: 1240px) {
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #131c31;
+      border: 1px solid #26334d;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .card.en-vivo { border-color: rgba(239, 68, 68, 0.55); }
+    .card.pick-fuerte { box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.25); }
+    .meta {
+      color: #94a3b8;
+      font-size: 11px;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: bold;
-      color: #7dd3fc;
+      gap: 6px;
     }
-    .estimado-equipos {
+    .meta-izq { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .liga-pill { padding: 2px 6px; border-radius: 5px; font-weight: bold; font-size: 10px; margin-right: 5px; }
+    .liga-nba { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .liga-ncaa { background: rgba(251, 146, 60, 0.18); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.35); }
+    .liga-ncaa-fem { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.35); }
+    .badge-vivo { background: #dc2626; color: #fff; padding: 2px 6px; border-radius: 5px; font-weight: bold; font-size: 10px; flex-shrink: 0; }
+    .badge-hoy { background: #0284c7; color: #fff; padding: 2px 6px; border-radius: 5px; font-weight: bold; font-size: 10px; flex-shrink: 0; }
+    .badge-prox { background: #475569; color: #fff; padding: 2px 6px; border-radius: 5px; font-weight: bold; font-size: 10px; flex-shrink: 0; }
+
+    .partido {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      line-height: 1.3;
+      color: #f8fafc;
+    }
+    .resumen-claro {
+      font-size: 11.5px;
       color: #cbd5e1;
-      font-size: 11px;
-      margin-top: 3px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .resumen-claro strong {
+      color: #f8fafc;
     }
 
     .marcador-vivo {
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.35);
       color: #fca5a5;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: bold;
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
       margin-bottom: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      line-height: 1.3;
     }
-    .mv-linea { line-height: 1.35; }
 
     .pulso-vivo {
-      border-radius: 8px;
-      padding: 7px 10px;
+      border-radius: 7px;
+      padding: 5px 8px;
       margin-bottom: 8px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulso-vivo.bien { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac; }
+    .pulso-vivo.mal { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .pulso-vivo.mixto { background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.4); color: #fde047; }
+
+    .principal {
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
-    .pulso-vivo.bien { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac; }
-    .pulso-vivo.mal { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
-    .pulso-vivo.mixto { background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.4); color: #fde047; }
-    .pulso-mano { font-size: 17px; line-height: 1; flex-shrink: 0; }
-    .mano-pick { font-size: 16px; margin-left: 6px; vertical-align: middle; }
-
-    .record { color: #94a3b8; font-size: 12px; margin-bottom: 8px; }
-    .principal { background: #0b1120; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .mercado-titulo { color: #e2e8f0; font-size: 14px; font-weight: bold; }
-    .mercado-sub { color: #94a3b8; font-size: 11px; margin-top: 2px; }
-    .pct { font-size: 24px; font-weight: bold; color: #4ade80; }
+    .mercado-titulo { color: #f8fafc; font-size: 12.5px; font-weight: bold; line-height: 1.3; }
+    .mercado-sub { color: #94a3b8; font-size: 10.5px; margin-top: 2px; line-height: 1.25; }
+    .pct { font-size: 20px; font-weight: bold; color: #4ade80; flex-shrink: 0; }
     .pct-alto { color: #facc15; }
-    .extras { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #26334d; padding-top: 10px; }
-    .extra-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #cbd5e1; gap: 8px; }
-    .extra-sub { display: block; font-size: 11px; color: #94a3b8; margin-top: 2px; }
-    .extra-pct { font-weight: bold; color: #38bdf8; white-space: nowrap; }
+
+    .linea-secundaria {
+      border-top: 1px solid #26334d;
+      padding-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.3;
+    }
+    .extra-pct { font-weight: bold; color: #38bdf8; white-space: nowrap; font-size: 12px; }
     .extra-top { color: #facc15; }
-    .vacio { background: #131c31; border: 1px dashed #334155; border-radius: 12px; padding: 18px; color: #94a3b8; font-size: 14px; }
 
-    .panel-futbol { background: #131c31; border: 1px solid #26334d; border-radius: 14px; padding: 24px; }
-    .panel-futbol h2 { margin: 0 0 8px; font-size: 20px; color: #38bdf8; }
-    .panel-futbol p { margin: 0 0 14px; color: #cbd5e1; font-size: 14px; line-height: 1.5; }
-    .futbol-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .futbol-chip { background: #0b1120; border: 1px solid #334155; color: #94a3b8; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+    .card-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+    }
+    .vacio { background: #131c31; border: 1px dashed #334155; border-radius: 10px; padding: 16px; color: #94a3b8; font-size: 13px; }
 
-    .resumen-hist { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .stat-box { background: #131c31; border: 1px solid #26334d; border-radius: 10px; padding: 12px; }
-    .stat-label { font-size: 11px; color: #94a3b8; text-transform: uppercase; }
-    .stat-val { font-size: 22px; font-weight: bold; color: #f8fafc; margin-top: 4px; }
+    .panel-futbol { background: #131c31; border: 1px solid #26334d; border-radius: 12px; padding: 20px; }
+    .panel-futbol h2 { margin: 0 0 8px; font-size: 18px; color: #38bdf8; }
+    .panel-futbol p { margin: 0 0 12px; color: #cbd5e1; font-size: 13px; line-height: 1.5; }
+    .futbol-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .futbol-chip { background: #0b1120; border: 1px solid #334155; color: #94a3b8; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: bold; }
+
+    .resumen-hist { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .stat-box { background: #131c31; border: 1px solid #26334d; border-radius: 9px; padding: 10px; }
+    .stat-label { font-size: 10px; color: #94a3b8; text-transform: uppercase; }
+    .stat-val { font-size: 20px; font-weight: bold; color: #f8fafc; margin-top: 3px; }
     .stat-val.ok { color: #4ade80; }
     .stat-val.pend { color: #facc15; }
-    .hist-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .hist-filtros { display: flex; gap: 8px; flex-wrap: wrap; }
-    .hist-lista { display: flex; flex-direction: column; gap: 12px; }
-    .hist-ticket { background: #131c31; border: 1px solid #26334d; border-radius: 12px; padding: 16px; }
+    .hist-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .hist-filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+    .hist-lista { display: flex; flex-direction: column; gap: 10px; }
+    .hist-ticket { background: #131c31; border: 1px solid #26334d; border-radius: 10px; padding: 12px; }
     .hist-ticket.acierto { border-left: 4px solid #22c55e; }
     .hist-ticket.fallo { border-left: 4px solid #ef4444; }
     .hist-ticket.pendiente { border-left: 4px solid #eab308; }
-    .hist-cabecera { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-    .hist-top { font-size: 12px; color: #94a3b8; margin-bottom: 3px; }
-    .hist-partido { font-size: 16px; font-weight: bold; color: #f8fafc; }
-    .hist-marcador-resumen { font-size: 12px; color: #38bdf8; margin-top: 4px; font-weight: bold; }
-    .hist-picks-grid { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #26334d; padding-top: 10px; }
-    .hist-pick-row { background: #0b1120; border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .hist-pick-main { flex: 1; min-width: 240px; }
-    .hist-pick { font-size: 13px; color: #38bdf8; font-weight: bold; }
-    .hist-real { font-size: 12px; color: #e2e8f0; margin-top: 4px; line-height: 1.45; }
+    .hist-cabecera { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .hist-top { font-size: 11px; color: #94a3b8; margin-bottom: 2px; }
+    .hist-partido { font-size: 14px; font-weight: bold; color: #f8fafc; }
+    .hist-marcador-resumen { font-size: 11px; color: #38bdf8; margin-top: 3px; font-weight: bold; }
+    .hist-picks-grid { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #26334d; padding-top: 8px; }
+    .hist-pick-row { background: #0b1120; border-radius: 7px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .hist-pick-main { flex: 1; min-width: 210px; }
+    .hist-pick { font-size: 12px; color: #38bdf8; font-weight: bold; }
+    .hist-real { font-size: 11px; color: #e2e8f0; margin-top: 3px; line-height: 1.35; }
     .hist-real.ok-txt { color: #86efac; }
     .hist-real.bad-txt { color: #fca5a5; }
-    .hist-acciones { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .estado-pill { padding: 4px 10px; border-radius: 14px; font-size: 12px; font-weight: bold; }
+    .hist-acciones { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .estado-pill { padding: 3px 8px; border-radius: 12px; font-size: 10.5px; font-weight: bold; }
     .estado-pill.acierto { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
     .estado-pill.fallo { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
     .estado-pill.pendiente { background: rgba(234, 179, 8, 0.18); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.4); }
-    .btn-mini { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+    .btn-mini { padding: 3px 7px; font-size: 10.5px; border-radius: 6px; }
 
     @media (max-width: 780px) {
       .app-layout { flex-direction: column; }
@@ -285,32 +339,36 @@
       <div class="sidebar-titulo">Deportes y Herramientas</div>
 
       <button id="nav-basquet" class="nav-item activo" onclick="toggleCasillaBasquet()">
-        <span>🏀 Básquet</span>
+        <span>Básquet</span>
         <span class="nav-tag" id="flecha-basquet">▼</span>
       </button>
 
       <div id="subcasilla-basquet" class="sub-casilla">
         <button class="sub-liga-btn activo" data-liga="Todas" onclick="elegirLigaDesdeLateral('Todas')">
-          <span>Ambas ligas</span>
+          <span>Todas (60%+)</span>
           <span class="punto-vivo" data-vivo-liga="Todas"></span>
         </button>
         <button class="sub-liga-btn" data-liga="NBA" onclick="elegirLigaDesdeLateral('NBA')">
-          <span>NBA</span>
+          <span>NBA (60%+)</span>
           <span class="punto-vivo" data-vivo-liga="NBA"></span>
         </button>
         <button class="sub-liga-btn" data-liga="NCAA Baloncesto" onclick="elegirLigaDesdeLateral('NCAA Baloncesto')">
-          <span>NCAA</span>
+          <span>NCAA Masc. (60%+)</span>
           <span class="punto-vivo" data-vivo-liga="NCAA Baloncesto"></span>
+        </button>
+        <button class="sub-liga-btn" data-liga="NCAA Femenina" onclick="elegirLigaDesdeLateral('NCAA Femenina')">
+          <span>NCAA Fem. (60%+)</span>
+          <span class="punto-vivo" data-vivo-liga="NCAA Femenina"></span>
         </button>
       </div>
 
       <button id="nav-futbol" class="nav-item" onclick="seleccionarSeccionLateral('futbol')">
-        <span>⚽ Fútbol</span>
+        <span>Fútbol</span>
         <span class="nav-tag">PRONTO</span>
       </button>
 
       <button id="nav-combinadas" class="nav-item nav-combina" onclick="seleccionarSeccionLateral('combinadas')">
-        <span>⚡ Combinadas</span>
+        <span>Combinadas</span>
         <span class="nav-tag">ARMAR</span>
       </button>
     </aside>
@@ -319,8 +377,8 @@
       <div class="container">
         <div class="header">
           <div>
-            <h1 id="tituloPrincipal">Radar Deportivo — NBA y NCAA</h1>
-            <p class="sub" id="subtituloPrincipal">Todos los juegos de hoy con estimado por partido, lectura inicial sellada y pulso en vivo (👍 / 👎).</p>
+            <h1 id="tituloPrincipal">Súper Radar — NBA y NCAA</h1>
+            <p class="sub" id="subtituloPrincipal">NBA y NCAA (masculina y femenina) con 60%+, línea de casa cuando exista y descanso/B2B.</p>
           </div>
           <div class="acciones-top">
             <button class="btn-refresh" onclick="cargarPartidos()">Actualizar ahora</button>
@@ -338,9 +396,10 @@
             </div>
             <div class="filtros-grid" id="barraFiltrosRadar">
               <select id="filtroLiga" onchange="sincronizarLigaDesdeSelect()">
-                <option value="Todas" selected>Ambas ligas (NBA + NCAA)</option>
+                <option value="Todas" selected>Todas (NBA + NCAA Masc/Fem)</option>
                 <option value="NBA">NBA</option>
-                <option value="NCAA Baloncesto">NCAA</option>
+                <option value="NCAA Baloncesto">NCAA Masculina</option>
+                <option value="NCAA Femenina">NCAA Femenina</option>
               </select>
               <select id="filtroMercado" onchange="filtrar()">
                 <option value="Todos">Ganador + Puntos finales</option>
@@ -348,8 +407,7 @@
                 <option value="Puntos">Solo puntos al finalizar</option>
               </select>
               <select id="filtroMinimo" onchange="filtrar()">
-                <option value="55" selected>55% o más (ver todos)</option>
-                <option value="60">60% o más</option>
+                <option value="60" selected>60% o más (base)</option>
                 <option value="65">65% o más (filtro seguro)</option>
                 <option value="70">70% o más (alta exigencia)</option>
               </select>
@@ -357,12 +415,12 @@
                 <option value="probabilidad">Ordenar: Mayor % primero</option>
                 <option value="hora">Ordenar: Hora más próxima</option>
               </select>
-              <input type="text" id="busqueda" placeholder="Buscar equipo..." oninput="filtrar()" />
+              <input type="text" id="busqueda" placeholder="Buscar equipo o sigla..." oninput="filtrar()" />
             </div>
           </div>
 
           <div class="estado-barra">
-            <span id="estado">Buscando partidos activos...</span>
+            <span id="estado">Buscando partidos de 60%+ y descanso (B2B) en NBA y NCAA...</span>
             <span id="estadoAuto">Auto-actualización activa cada 15 s</span>
           </div>
 
@@ -370,7 +428,7 @@
             <div class="panel-header">
               <div>
                 <h2 class="panel-titulo">Combinadas Sugeridas (2 selecciones)</h2>
-                <p class="panel-sub">Respetan la liga seleccionada y no repiten el mismo partido.</p>
+                <p class="panel-sub">Solo picks de 60%+ en NBA y NCAA, sin repetir partido.</p>
               </div>
               <button class="btn-cerrar" onclick="cerrarCombinadas()">Ocultar</button>
             </div>
@@ -382,15 +440,15 @@
 
         <div id="vistaFutbol" style="display:none;">
           <div class="panel-futbol">
-            <h2>⚽ Módulo de Fútbol — Preparado</h2>
-            <p>Por ahora estamos concentrados en NBA y NCAA. Cuando quieras conectamos las ligas de fútbol para analizar goles, ganador, tiros de esquina y ritmo en vivo.</p>
+            <h2>Módulo de Fútbol — Preparado</h2>
+            <p>Por ahora estamos concentrados en NBA y NCAA (masculina y femenina) con filtro base de 60% o más.</p>
             <div class="futbol-chips">
               <span class="futbol-chip">Ganador 1X2</span>
               <span class="futbol-chip">Goles Más / Menos</span>
               <span class="futbol-chip">Tiros de Esquina</span>
               <span class="futbol-chip">Proyección en Vivo</span>
             </div>
-            <button class="btn-sec" onclick="seleccionarSeccionLateral('basquet')">Volver a 🏀 Básquet</button>
+            <button class="btn-sec" onclick="seleccionarSeccionLateral('basquet')">Volver a Básquet</button>
           </div>
         </div>
       </div>
@@ -400,11 +458,15 @@
   <script>
     window.addEventListener("error", function (e) {
       const st = document.getElementById("estado");
-      if (st) st.textContent = "Error script (" + (e.lineno || "?") + "): " + e.message;
+      if (st) st.textContent = "Aviso interno (" + (e.lineno || "?") + "): recuperando estado...";
     });
 
-    const STORAGE_KEY = "radar_basket_historial_v12";
-    const SELLADOS_KEY = "radar_basket_sellados_v7";
+    window.addEventListener("unhandledrejection", function () {
+      cargandoAhora = false;
+    });
+
+    const STORAGE_KEY = "radar_basket_historial_v18";
+    const SELLADOS_KEY = "radar_basket_sellados_v13";
     const INTERVALO_MS = 15000;
     const TIMEOUT_MS = 10000;
     let predicciones = [];
@@ -415,6 +477,36 @@
     let autoActivo = true;
     let intervaloAuto = null;
     let cargandoAhora = false;
+
+    // Motor interno oculto de EV + Criterio de Kelly (fraccionado y con tope)
+    function calcularEvKellyInterno(probPct, cuota, fraccion = 0.25, topePct = 4) {
+      const p = Number(probPct) / 100;
+      const o = Number(cuota);
+      const frac = Number(fraccion) || 0.25;
+      const tope = Math.max(0.5, Number(topePct) || 4);
+
+      if (isNaN(p) || isNaN(o) || p <= 0 || p >= 1 || o <= 1) {
+        return { evDecimal: 0, evPct: 0, kellyFullPct: 0, stakeSugeridoPct: 0 };
+      }
+
+      const evDecimal = (p * o) - 1;
+      const evPct = Number((evDecimal * 100).toFixed(1));
+      const kellyFull = evDecimal > 0 ? (evDecimal / (o - 1)) : 0;
+      const kellyFullPct = Number((kellyFull * 100).toFixed(1));
+      const stakeSugeridoPct = evDecimal > 0
+        ? Number(Math.min(tope, Math.max(0, kellyFull * frac * 100)).toFixed(1))
+        : 0;
+
+      return { evDecimal, evPct, kellyFullPct, stakeSugeridoPct };
+    }
+
+    function esLigaValida(liga) {
+      return liga === "NBA" || liga === "NCAA Baloncesto" || liga === "NCAA Femenina";
+    }
+
+    function cumpleReglaBase60(p) {
+      return Boolean(p) && esLigaValida(p.liga) && Number(p.maxPct || 0) >= 60;
+    }
 
     function formatearNombreEquipo(teamObj, fallback) {
       const raw = (teamObj && (teamObj.displayName || teamObj.shortDisplayName || teamObj.name)) || fallback || "Equipo";
@@ -429,6 +521,23 @@
         .trim();
     }
 
+    function normalizarTexto(txt) {
+      return String(txt || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\bstate\b/g, "st")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function formatearFechaEspn(fechaObj) {
+      const anio = fechaObj.getFullYear();
+      const mes = String(fechaObj.getMonth() + 1).padStart(2, "0");
+      const dia = String(fechaObj.getDate()).padStart(2, "0");
+      return `${anio}${mes}${dia}`;
+    }
+
     function cargarSellados() {
       try {
         const d = JSON.parse(localStorage.getItem(SELLADOS_KEY) || "{}");
@@ -441,8 +550,8 @@
     function guardarSellados() {
       try {
         const claves = Object.keys(pronosticosSellados);
-        if (claves.length > 300) {
-          for (const k of claves.slice(0, claves.length - 300)) {
+        if (claves.length > 450) {
+          for (const k of claves.slice(0, claves.length - 450)) {
             delete pronosticosSellados[k];
           }
         }
@@ -452,7 +561,7 @@
 
     function actualizarPuntosRojosEnVivo() {
       const ligasVivas = new Set(
-        predicciones.filter(p => p.estadoTag === "vivo").map(p => p.liga)
+        predicciones.filter(p => cumpleReglaBase60(p) && p.estadoTag === "vivo").map(p => p.liga)
       );
       const hayAlgunaViva = ligasVivas.size > 0;
 
@@ -495,7 +604,11 @@
     function sincronizarLigaDesdeSelect() {
       const sel = document.getElementById("filtroLiga");
       if (sel) marcarLigaActivaLateral(sel.value);
-      filtrar();
+      if (estadoSeleccionado === "historial") {
+        cambiarTabEstado("Todos");
+      } else {
+        filtrar();
+      }
     }
 
     function marcarLigaActivaLateral(ligaVal) {
@@ -534,34 +647,74 @@
       ligaKey: "NBA",
       etiquetaCorta: "NBA",
       claseBadge: "liga-nba",
-      baseTotal: 222.0,
-      rangoTotal: 11,
+      baseTotal: 221.0,
+      rangoTotal: 10,
+      minTotal: 202,
+      maxTotal: 246,
       duracionMinutos: 48,
+      periodos: 4,
       lineaValida(linea) {
         const n = Number(linea);
-        return !isNaN(n) && n >= 198 && n <= 258;
+        return !isNaN(n) && n >= this.minTotal && n <= this.maxTotal;
+      },
+      ajustarTotal(valor) {
+        const n = Number(valor);
+        if (isNaN(n)) return this.baseTotal;
+        return Number(Math.min(this.maxTotal, Math.max(this.minTotal, n)).toFixed(1));
       }
     };
 
-    const MODULO_NCAA = {
+    const MODULO_NCAA_MASC = {
       ligaKey: "NCAA Baloncesto",
-      etiquetaCorta: "NCAA",
+      etiquetaCorta: "NCAA M",
       claseBadge: "liga-ncaa",
       baseTotal: 141.0,
-      rangoTotal: 10,
+      rangoTotal: 9,
+      minTotal: 118,
+      maxTotal: 168,
       duracionMinutos: 40,
+      periodos: 2,
       lineaValida(linea) {
         const n = Number(linea);
-        return !isNaN(n) && n >= 112 && n <= 180;
+        return !isNaN(n) && n >= this.minTotal && n <= this.maxTotal;
+      },
+      ajustarTotal(valor) {
+        const n = Number(valor);
+        if (isNaN(n)) return this.baseTotal;
+        return Number(Math.min(this.maxTotal, Math.max(this.minTotal, n)).toFixed(1));
+      }
+    };
+
+    const MODULO_NCAA_FEM = {
+      ligaKey: "NCAA Femenina",
+      etiquetaCorta: "NCAA F",
+      claseBadge: "liga-ncaa-fem",
+      baseTotal: 127.0,
+      rangoTotal: 8,
+      minTotal: 106,
+      maxTotal: 152,
+      duracionMinutos: 40,
+      periodos: 4,
+      lineaValida(linea) {
+        const n = Number(linea);
+        return !isNaN(n) && n >= this.minTotal && n <= this.maxTotal;
+      },
+      ajustarTotal(valor) {
+        const n = Number(valor);
+        if (isNaN(n)) return this.baseTotal;
+        return Number(Math.min(this.maxTotal, Math.max(this.minTotal, n)).toFixed(1));
       }
     };
 
     function obtenerModuloLiga(ligaN) {
-      return ligaN === "NBA" ? MODULO_NBA : MODULO_NCAA;
+      if (ligaN === "NBA") return MODULO_NBA;
+      if (ligaN === "NCAA Femenina") return MODULO_NCAA_FEM;
+      return MODULO_NCAA_MASC;
     }
 
     function coincideFiltroLiga(ligaItem, filtroSel) {
-      if (filtroSel === "Todas") return ligaItem === "NBA" || ligaItem === "NCAA Baloncesto";
+      if (!esLigaValida(ligaItem)) return false;
+      if (filtroSel === "Todas") return true;
       return ligaItem === filtroSel;
     }
 
@@ -584,9 +737,10 @@
         if (!Array.isArray(p)) return [];
         const limpios = [];
         for (const t of p) {
-          if (t.liga !== "NBA" && t.liga !== "NCAA Baloncesto") continue;
+          if (!esLigaValida(t.liga)) continue;
           const mod = obtenerModuloLiga(t.liga);
           const picksFinales = (t.picks || []).filter(pk => {
+            if (Number(pk.pct || 0) < 60) return false;
             if (pk.subtipo === "ganador_partido") return true;
             if (pk.subtipo === "puntos_total") return mod.lineaValida(pk.linea);
             return false;
@@ -644,642 +798,829 @@
         const p = String(r).split("-").map(Number);
         if (p.length >= 2 && !isNaN(p[0]) && !isNaN(p[1])) {
           const t = p.reduce((a, b) => a + b, 0);
-          if (t > 0) return { rate: p[0] / t, texto: r };
+          if (t > 0) return { rate: Math.max(0.05, Math.min(0.95, p[0] / t)), texto: r };
         }
       } catch (_) {}
       return null;
     }
 
-    function extraerLineaCasa(ev) {
+    function extraerLineaCasa(ev, mod) {
       try {
         const odds = ev && ev.competitions && ev.competitions[0] && ev.competitions[0].odds;
         if (Array.isArray(odds) && odds.length) {
           const ou = Number(odds[0].overUnder);
-          if (!isNaN(ou) && ou > 80 && ou < 280) return ou;
+          if (!isNaN(ou) && mod && mod.lineaValida(ou)) return ou;
         }
       } catch (_) {}
       return null;
     }
 
-    function calcularMercadosIniciales(homeN, awayN, ligaN, hRec, aRec, fechaClave, lineaCasa) {
+    function construirTextoDescanso(homeN, awayN, homeB2B, awayB2B) {
+      if (awayB2B && homeB2B) return "Ambos jugaron ayer (ritmo posible más medido)";
+      if (awayB2B) return `${awayN} jugó ayer (B2B) • ${homeN} descansado`;
+      if (homeB2B) return `${homeN} jugó ayer (B2B) • ${awayN} descansado`;
+      return "Ambos llegan con descanso";
+    }
+
+    function calcularMercadosIniciales(homeN, awayN, ligaN, hRec, aRec, fechaClave, lineaCasa, contexto) {
       const mod = obtenerModuloLiga(ligaN);
+      const homeB2B = Boolean(contexto && contexto.homeB2B);
+      const awayB2B = Boolean(contexto && contexto.awayB2B);
+
       let hash = 0;
       const clave = `${mod.ligaKey}|${homeN}|${awayN}|${fechaClave}`;
       for (let i = 0; i < clave.length; i++) hash = (hash * 31 + clave.charCodeAt(i)) % 1000;
 
-      let vLocal = ligaN === "NBA" ? 0.545 : 0.54;
+      let vLocal = 0.56;
       let confianzaExtra = 0;
       if (hRec && aRec) {
         const difWinRate = hRec.rate - aRec.rate;
-        vLocal = Math.max(0.28, Math.min(0.80, vLocal + difWinRate * 0.42));
-        confianzaExtra += Math.min(6, Math.round(Math.abs(difWinRate) * 14));
+        vLocal = Math.max(0.25, Math.min(0.84, vLocal + difWinRate * 0.45));
+        confianzaExtra += Math.min(8, Math.round(Math.abs(difWinRate) * 16));
       } else {
-        vLocal += ((hash % 14) - 6) / 100;
+        vLocal += ((hash % 18) - 7) / 100;
+      }
+
+      if (awayB2B && !homeB2B) {
+        vLocal = Math.min(0.86, vLocal + 0.045);
+        confianzaExtra += 3;
+      } else if (homeB2B && !awayB2B) {
+        vLocal = Math.max(0.22, vLocal - 0.045);
+        confianzaExtra += 3;
       }
 
       const pLocal = Math.round(vLocal * 100);
       const pVisit = 100 - pLocal;
       const fav = pLocal >= pVisit ? homeN : awayN;
-      const pGan = Math.min(78, Math.max(55, Math.max(pLocal, pVisit) + Math.floor(confianzaExtra / 2)));
+      const pGan = Math.min(82, Math.max(55, Math.max(pLocal, pVisit) + Math.floor(confianzaExtra / 2)));
 
       const promRate = ((hRec ? hRec.rate : 0.5) + (aRec ? aRec.rate : 0.5)) / 2;
-      const aj = (promRate - 0.5) * 7;
+      const ajusteB2BTot = (awayB2B ? -2.0 : 0) + (homeB2B ? -2.0 : 0);
+      const aj = (promRate - 0.5) * 6 + ajusteB2BTot;
+
+      const lineaCasaValida = lineaCasa && mod.lineaValida(lineaCasa) ? Number(lineaCasa) : null;
       let lTot;
-      if (lineaCasa && mod.lineaValida(lineaCasa)) {
-        lTot = Number((lineaCasa * 0.65 + (mod.baseTotal + aj) * 0.35).toFixed(1));
+      if (lineaCasaValida !== null) {
+        lTot = mod.ajustarTotal(lineaCasaValida * 0.65 + (mod.baseTotal + aj) * 0.35);
       } else {
-        lTot = Number((mod.baseTotal + ((hash * 5) % mod.rangoTotal) + aj).toFixed(1));
+        lTot = mod.ajustarTotal(mod.baseTotal + ((hash * 5) % mod.rangoTotal) + aj);
       }
-      if (!mod.lineaValida(lTot)) lTot = mod.baseTotal;
 
-      const ladoTot = (promRate >= 0.53 || (hash % 2 === 0)) ? "Más de" : "Menos de";
-      const sesgoRitmo = Math.abs(promRate - 0.52);
-      const pTot = Math.min(74, Math.max(55, 58 + Math.round(sesgoRitmo * 32) + ((hash % 7))));
+      const ladoTot = ajusteB2BTot <= -2.0
+        ? "Menos de"
+        : ((promRate >= 0.53 || (hash % 2 === 0)) ? "Más de" : "Menos de");
+      const sesgoRitmo = Math.abs(promRate - 0.52) + (Math.abs(ajusteB2BTot) * 0.02);
+      const pTot = Math.min(78, Math.max(55, 60 + Math.round(sesgoRitmo * 34) + ((hash % 8))));
 
-      const ajustePorcentaje = (pTot - 50) * 0.14;
-      const totalEstimado = Number((ladoTot === "Más de" ? lTot + ajustePorcentaje : lTot - ajustePorcentaje).toFixed(1));
+      const ajustePorcentaje = (pTot - 50) * 0.12;
+      const totalEstimado = mod.ajustarTotal(ladoTot === "Más de" ? lTot + ajustePorcentaje : lTot - ajustePorcentaje);
       const shareLocal = Math.max(0.42, Math.min(0.58, 0.5 + ((pLocal - 50) * 0.0035)));
       const ptsHomeEst = Math.round(totalEstimado * shareLocal);
-      const ptsAwayEst = Math.max(40, Math.round(totalEstimado) - ptsHomeEst);
+      const ptsAwayEst = Math.max(35, Math.round(totalEstimado) - ptsHomeEst);
 
       const estimadoInfo = {
         totalEstimado,
         ptsHomeEst,
         ptsAwayEst,
-        resumen: `Total estimado: ${totalEstimado} pts`,
-        equipos: `${awayN} ~${ptsAwayEst} pts • ${homeN} ~${ptsHomeEst} pts`
+        resumen: `${totalEstimado} pts (${awayN} ~${ptsAwayEst} • ${homeN} ~${ptsHomeEst})`
       };
 
       const principal = {
         tipo: "Ganador",
         subtipo: "ganador_partido",
         label: `Gana ${fav}`,
-        sub: `${homeN} vs ${awayN} (${pLocal}% / ${pVisit}%)`,
+        sub: `Local ${pLocal}% vs Visitante ${pVisit}%`,
         pct: pGan,
         fav
       };
+
       const extras = [
         {
           tipo: "Puntos",
           subtipo: "puntos_total",
-          label: `${ladoTot} ${lTot} pts al finalizar`,
-          sub: lineaCasa ? `Ajuste línea casa (${lineaCasa}) + ritmo` : "Proyección total del partido",
+          label: `${ladoTot} ${lTot} pts al final`,
+          sub: `Proyección: ${totalEstimado} pts`,
           pct: pTot,
           lado: ladoTot,
           linea: lTot
         }
       ];
-      const maxPct = Math.max(principal.pct, ...extras.map(e => e.pct));
-      return { principal, extras, maxPct, estimadoInfo };
+
+      const picksAltos = [principal, ...extras].filter(pk => pk.pct >= 60);
+      const maxPct = picksAltos.length ? Math.max(...picksAltos.map(pk => pk.pct)) : 0;
+      const descansoTexto = construirTextoDescanso(homeN, awayN, homeB2B, awayB2B);
+
+      return { principal, extras, picksAltos, maxPct, estimadoInfo, descansoTexto, lineaCasa: lineaCasaValida };
     }
 
-    function obtenerRelojMinutos(status) {
+    function obtenerProyeccionEstable(clavePartido, homeN, awayN, ligaN, hRec, aRec, fechaClave, lineaCasa, contexto) {
+      if (pronosticosSellados[clavePartido]) {
+        const cached = pronosticosSellados[clavePartido];
+        const altos = [cached.principal, ...(cached.extras || [])].filter(pk => pk && pk.pct >= 60);
+        return {
+          ...cached,
+          descansoTexto: cached.descansoTexto || construirTextoDescanso(homeN, awayN, Boolean(contexto && contexto.homeB2B), Boolean(contexto && contexto.awayB2B)),
+          lineaCasa: cached.lineaCasa ?? null,
+          picksAltos: altos,
+          maxPct: altos.length ? Math.max(...altos.map(pk => pk.pct)) : 0
+        };
+      }
+      const sellado = calcularMercadosIniciales(homeN, awayN, ligaN, hRec, aRec, fechaClave, lineaCasa, contexto);
+      pronosticosSellados[clavePartido] = sellado;
+      guardarSellados();
+      return sellado;
+    }
+
+    function obtenerRelojMinutos(status, ligaN) {
+      const mod = obtenerModuloLiga(ligaN);
       const periodo = Number(status && status.period) || 1;
       const clockStr = (status && status.displayClock) || "0:00";
       const partes = String(clockStr).split(":").map(Number);
       let restMin = 0;
       if (partes.length >= 2 && !isNaN(partes[0]) && !isNaN(partes[1])) {
         restMin = partes[0] + (partes[1] / 60);
-      } else if (!isNaN(parseFloat(clockStr))) {
-        restMin = parseFloat(clockStr);
       }
-      return { periodo, clockStr, restMin };
+      const minPorPeriodo = mod.duracionMinutos / mod.periodos;
+      const transcurrido = Math.min(mod.duracionMinutos, Math.max(0, (periodo - 1) * minPorPeriodo + (minPorPeriodo - restMin)));
+      return { periodo, clockStr, transcurrido, duracionTotal: mod.duracionMinutos };
     }
 
-    function calcularPulsoEnVivo(ev, status, homeN, awayN, homeScore, awayScore, mercados, ligaN) {
-      const mod = obtenerModuloLiga(ligaN);
-      const { periodo, clockStr, restMin } = obtenerRelojMinutos(status);
-      const minPorCuarto = ligaN === "NBA" ? 12 : 10;
-      const totalMin = mod.duracionMinutos;
-      const transcurridos = Math.max(1, Math.min(totalMin, ((periodo - 1) * minPorCuarto) + Math.max(0, minPorCuarto - restMin)));
-      const avance = Math.max(0.08, Math.min(1, transcurridos / totalMin));
+    function evaluarPulsoEnVivo(p) {
+      if (!p.enVivo || !p.marcadorVivo) return null;
+      const puntosActuales = (Number(p.ptsHome) || 0) + (Number(p.ptsAway) || 0);
+      const reloj = obtenerRelojMinutos(p.statusObj, p.liga);
+      const avance = reloj.duracionTotal > 0 ? Math.max(0.08, reloj.transcurrido / reloj.duracionTotal) : 0.5;
+      const totalEst = (p.estimadoInfo && p.estimadoInfo.totalEstimado) || 150;
+      const ritmoEsperado = totalEst * avance;
 
-      let homeId = "", awayId = "";
-      try {
-        const comps = ev.competitions[0].competitors || [];
-        const hC = comps.find(c => c.homeAway === "home") || comps[0];
-        const aC = comps.find(c => c.homeAway === "away") || comps[1];
-        homeId = hC && hC.team ? String(hC.team.id || "") : "";
-        awayId = aC && aC.team ? String(aC.team.id || "") : "";
-      } catch (_) {}
-
-      const pickGan = mercados.principal;
-      const favEsHome = pickGan.fav === homeN;
-      const difFav = favEsHome ? (homeScore - awayScore) : (awayScore - homeScore);
-      const margenEsperado = ((pickGan.pct - 50) / 100) * 14 * avance;
-      const ganaBien = difFav + 1.5 >= margenEsperado * 0.65;
-
-      let posesionTexto = "";
-      try {
-        const sit = ev.competitions[0].situation;
-        const possId = sit && sit.possession ? String(sit.possession) : "";
-        if (possId && possId === homeId) posesionTexto = ` • Balón: ${homeN}`;
-        else if (possId && possId === awayId) posesionTexto = ` • Balón: ${awayN}`;
-      } catch (_) {}
-
-      const pickTot = mercados.extras.find(e => e.tipo === "Puntos");
-      const ptsActuales = homeScore + awayScore;
-      const ritmoProyectado = ptsActuales / avance;
-      const difRitmo = ritmoProyectado - pickTot.linea;
-      const totBien = pickTot.lado === "Más de" ? (difRitmo >= -3.5) : (difRitmo <= 3.5);
-
-      const manoGan = ganaBien ? "👍" : "👎";
-      const manoTot = totBien ? "👍" : "👎";
-      const aciertosVivo = (ganaBien ? 1 : 0) + (totBien ? 1 : 0);
-
-      let claseEstado = "mixto";
-      let manoGeneral = "👍";
-      let estadoTexto = "1 de 2 en ritmo";
-      if (aciertosVivo === 2) {
-        claseEstado = "bien";
-        manoGeneral = "👍";
-        estadoTexto = "2 de 2 a favor";
-      } else if (aciertosVivo === 0) {
-        claseEstado = "mal";
-        manoGeneral = "👎";
-        estadoTexto = "2 de 2 en contra";
+      const pickTot = (p.extras || []).find(e => e.subtipo === "puntos_total" && e.pct >= 60);
+      let okTot = true;
+      if (pickTot) {
+        okTot = pickTot.lado === "Más de"
+          ? puntosActuales >= ritmoEsperado * 0.94
+          : puntosActuales <= ritmoEsperado * 1.06;
       }
 
-      const relTexto = periodo > 0 ? `P${periodo} ${clockStr}${posesionTexto}` : "En juego";
-      const resumenGeneral = `${relTexto} • Proy: ${ritmoProyectado.toFixed(1)} pts (${estadoTexto})`;
+      const favEsHome = p.principal && p.principal.fav === p.home;
+      const difFavorito = favEsHome ? ((p.ptsHome || 0) - (p.ptsAway || 0)) : ((p.ptsAway || 0) - (p.ptsHome || 0));
+      const okGan = difFavorito >= -3;
 
-      return {
-        claseEstado,
-        manoGeneral,
-        manoGan,
-        manoTot,
-        resumenGeneral,
-        ptsActuales,
-        ritmoProyectado: Number(ritmoProyectado.toFixed(1)),
-        ganaBien,
-        totBien
-      };
+      if (okGan && okTot) return { clase: "bien", texto: `Ritmo a favor (${reloj.clockStr} • P${reloj.periodo})` };
+      if (!okGan && !okTot) return { clase: "mal", texto: `Por debajo en marcador y ritmo (${reloj.clockStr})` };
+      return { clase: "mixto", texto: `Partido parejo (${reloj.clockStr} • P${reloj.periodo})` };
     }
 
-    function construirMarcadorLineas(status, homeN, awayN, homeScore, awayScore, esFinal) {
-      const stName = status && status.type && status.type.name ? status.type.name : "";
-      const stDetail = status && status.type && status.type.shortDetail ? status.type.shortDetail : "";
-      const lineas = [];
-      if (esFinal) {
-        lineas.push(`FINAL • ${awayN} ${awayScore} vs ${homeN} ${homeScore} (Total: ${homeScore + awayScore} pts)`);
-      } else if (stName === "STATUS_IN_PROGRESS" || stName === "STATUS_HALFTIME" || stName === "STATUS_END_OF_PERIOD") {
-        const etapa = stName === "STATUS_HALFTIME" ? "MEDIO TIEMPO" : (stDetail || "EN JUEGO");
-        lineas.push(`${etapa} • ${awayN} ${awayScore} vs ${homeN} ${homeScore}`);
-      }
-      return lineas;
-    }
+    function evaluarPickContraResultado(pick, p) {
+      const h = Number(p.ptsHome) || 0;
+      const a = Number(p.ptsAway) || 0;
+      const total = h + a;
 
-    function evaluarPickContraResultado(pk, homeN, awayN, homeScore, awayScore, marcadorResumen) {
-      const totalPts = homeScore + awayScore;
-      const ganadorReal = homeScore > awayScore ? homeN : (awayScore > homeScore ? awayN : "Empate");
-      if (pk.subtipo === "ganador_partido") {
-        const acerto = ganadorReal === pk.fav;
+      if (pick.subtipo === "ganador_partido") {
+        if (h === a) return { estado: "pendiente", detalle: `Empate ${a}-${h}` };
+        const ganadorReal = h > a ? p.home : p.away;
+        const acerto = pick.fav === ganadorReal;
         return {
           estado: acerto ? "acierto" : "fallo",
-          resultadoReal: acerto
-            ? `👍 Acertó: Ganó ${ganadorReal} (${marcadorResumen})`
-            : `👎 Falló: Ganó ${ganadorReal}, se esperaba ${pk.fav} (${marcadorResumen})`
+          detalle: `Ganó ${ganadorReal} (${p.away} ${a} - ${p.home} ${h})`
         };
       }
-      if (pk.subtipo === "puntos_total") {
-        if (totalPts === pk.linea) {
-          return {
-            estado: "pendiente",
-            resultadoReal: `Empate exacto en la línea ${pk.linea} (${totalPts} pts • ${marcadorResumen})`
-          };
-        }
-        const acerto = pk.lado === "Más de" ? (totalPts > pk.linea) : (totalPts < pk.linea);
+
+      if (pick.subtipo === "puntos_total") {
+        const linea = Number(pick.linea);
+        const acerto = pick.lado === "Más de" ? total > linea : total < linea;
         return {
           estado: acerto ? "acierto" : "fallo",
-          resultadoReal: acerto
-            ? `👍 Acertó: Terminó con ${totalPts} pts (${pk.lado} ${pk.linea} • ${marcadorResumen})`
-            : `👎 Falló: Terminó con ${totalPts} pts, se esperaba ${pk.lado} ${pk.linea} (${marcadorResumen})`
+          detalle: `Total final: ${total} pts (línea ${pick.lado} ${linea})`
         };
       }
-      return null;
+
+      return { estado: "pendiente", detalle: "Sin evaluar" };
     }
 
-    function sincronizarHistorialConEvento(eventId, ligaN, partido, fechaTexto, estadoTag, esFinal, homeN, awayN, homeScore, awayScore, mercados) {
-      const mod = obtenerModuloLiga(ligaN);
-      const picksIniciales = [mercados.principal, ...mercados.extras]
-        .filter(op => op.subtipo === "ganador_partido" || (op.subtipo === "puntos_total" && mod.lineaValida(op.linea)))
-        .map(op => ({
-          tipo: op.tipo,
-          subtipo: op.subtipo,
-          label: op.label,
-          pct: op.pct,
-          fav: op.fav || null,
-          lado: op.lado || null,
-          linea: op.linea !== undefined ? op.linea : null,
+    function sincronizarHistorialConPartidos() {
+      let huboCambios = false;
+      for (const t of ticketsHistorial) {
+        const match = predicciones.find(p => p.id === t.eventoId);
+        if (!match) continue;
+        t.marcadorResumen = `${match.away} ${match.ptsAway ?? 0} - ${match.home} ${match.ptsHome ?? 0} (${match.estadoTexto || match.estadoTag})`;
+        if (match.finalizado || match.enVivo) {
+          for (const pk of t.picks || []) {
+            if (match.finalizado) {
+              const res = evaluarPickContraResultado(pk, match);
+              if (pk.estado !== res.estado || pk.detalleResultado !== res.detalle) {
+                pk.estado = res.estado;
+                pk.detalleResultado = res.detalle;
+                huboCambios = true;
+              }
+            }
+          }
+          const estadoAnterior = t.estado;
+          recalcularEstadoTicket(t);
+          if (t.estado !== estadoAnterior) huboCambios = true;
+        }
+      }
+      if (huboCambios) guardarHistorial();
+      else actualizarContadorHistorial();
+    }
+
+    function registrarEnHistorial(p) {
+      if (!p || !cumpleReglaBase60(p)) return;
+      const picks60 = [p.principal, ...(p.extras || [])]
+        .filter(item => item && item.pct >= 60)
+        .map(item => ({
+          subtipo: item.subtipo,
+          tipo: item.tipo,
+          label: item.label,
+          pct: item.pct,
+          fav: item.fav,
+          lado: item.lado,
+          linea: item.linea,
           estado: "pendiente",
-          manual: false,
-          resultadoReal: estadoTag === "vivo"
-            ? `En juego (${awayN} ${awayScore} vs ${homeN} ${homeScore})`
-            : "Esperando inicio / resultado final"
+          detalleResultado: ""
         }));
 
-      let ticket = ticketsHistorial.find(t => t.eventId === eventId);
-      let cambio = false;
+      if (!picks60.length) return;
 
-      if (!ticket) {
-        ticket = {
-          eventId,
-          liga: ligaN,
-          partido,
-          fechaPartido: fechaTexto,
-          fechaGuardado: new Date().toLocaleString([], { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }),
-          picks: picksIniciales,
-          estado: "pendiente",
-          marcadorResumen: ""
-        };
-        ticketsHistorial.unshift(ticket);
-        cambio = true;
-      }
-
-      const marcadorResumen = `${awayN} ${awayScore} vs ${homeN} ${homeScore} (${homeScore + awayScore} pts)`;
-      if (esFinal || estadoTag === "vivo") {
-        ticket.marcadorResumen = marcadorResumen;
-      }
-
-      for (const pk of ticket.picks) {
-        if (pk.manual) continue;
-        if (esFinal) {
-          const evRes = evaluarPickContraResultado(pk, homeN, awayN, homeScore, awayScore, marcadorResumen);
-          if (evRes && (pk.estado !== evRes.estado || pk.resultadoReal !== evRes.resultadoReal)) {
-            pk.estado = evRes.estado;
-            pk.resultadoReal = evRes.resultadoReal;
-            cambio = true;
+      const existenteIdx = ticketsHistorial.findIndex(t => t.eventoId === p.id);
+      if (existenteIdx >= 0) {
+        const actual = ticketsHistorial[existenteIdx];
+        actual.horaTexto = p.horaTexto;
+        actual.marcadorResumen = p.marcadorVivo ? `${p.away} ${p.ptsAway} - ${p.home} ${p.ptsHome}` : "Pendiente";
+        if (p.finalizado) {
+          for (const pk of actual.picks || []) {
+            const res = evaluarPickContraResultado(pk, p);
+            pk.estado = res.estado;
+            pk.detalleResultado = res.detalle;
           }
-        } else if (estadoTag === "vivo" && pk.estado === "pendiente") {
-          const nuevoTxt = `En juego • Marcador actual: ${marcadorResumen}`;
-          if (pk.resultadoReal !== nuevoTxt) {
-            pk.resultadoReal = nuevoTxt;
-            cambio = true;
-          }
+          recalcularEstadoTicket(actual);
         }
-      }
-
-      const estadoAnterior = ticket.estado;
-      recalcularEstadoTicket(ticket);
-      if (ticket.estado !== estadoAnterior) cambio = true;
-      return cambio;
-    }
-
-    function obtenerFechaHoyEspn() {
-      const ahora = new Date();
-      const anio = ahora.getFullYear();
-      const mes = String(ahora.getMonth() + 1).padStart(2, "0");
-      const dia = String(ahora.getDate()).padStart(2, "0");
-      return `${anio}${mes}${dia}`;
-    }
-
-    async function obtenerEventos(url) {
-      const ctrl = new AbortController();
-      const id = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-      const fechaHoy = obtenerFechaHoyEspn();
-      const extraGrupo = url.includes("mens-college-basketball") ? "&groups=50" : "";
-      try {
-        const res = await fetch(`${url}?dates=${fechaHoy}${extraGrupo}&limit=200&_=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return await res.json();
-      } finally {
-        clearTimeout(id);
-      }
-    }
-
-    function agregarEventosEspn(events, ligaN, dest, vistos) {
-      if (!Array.isArray(events)) return 0;
-      let sum = 0;
-      for (const ev of events) {
-        const comp = ev && ev.competitions && ev.competitions[0];
-        const comps = comp && comp.competitors;
-        if (!comps || comps.length < 2) continue;
-        const h = comps.find(c => c.homeAway === "home") || comps[0];
-        const a = comps.find(c => c.homeAway === "away") || comps[1];
-        const homeN = formatearNombreEquipo(h.team, "Local");
-        const awayN = formatearNombreEquipo(a.team, "Visitante");
-        const st = (ev.status && ev.status.type && ev.status.type.name) || "";
-        const esFinal = st === "STATUS_FINAL" || Boolean(ev.status && ev.status.type && ev.status.type.completed);
-        const esVivo = st === "STATUS_IN_PROGRESS" || st === "STATUS_HALFTIME" || st === "STATUS_END_OF_PERIOD";
-        const eventId = String(ev.id || `${ligaN}|${homeN}|${awayN}|${ev.date || ""}`);
-        if (vistos.has(eventId)) continue;
-        vistos.add(eventId);
-
-        const homeScore = Number(h.score || 0);
-        const awayScore = Number(a.score || 0);
-        const fechaObj = ev.date ? new Date(ev.date) : null;
-        const fechaClave = fechaObj && !isNaN(fechaObj) ? fechaObj.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
-        const fechaTexto = fechaObj && !isNaN(fechaObj)
-          ? fechaObj.toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" })
-          : "Hoy";
-        const timestamp = fechaObj && !isNaN(fechaObj) ? fechaObj.getTime() : Date.now();
-
-        const hRec = extraerWinRate(h);
-        const aRec = extraerWinRate(a);
-        const lineaCasa = extraerLineaCasa(ev);
-        const claveSello = `${eventId}|${homeN}|${awayN}`;
-
-        let mercados = pronosticosSellados[claveSello];
-        if (!mercados || !mercados.principal || !Array.isArray(mercados.extras) || !mercados.extras.length || !mercados.estimadoInfo) {
-          mercados = calcularMercadosIniciales(homeN, awayN, ligaN, hRec, aRec, fechaClave, lineaCasa);
-          pronosticosSellados[claveSello] = mercados;
-          guardarSellados();
-        }
-
-        const estadoTag = esVivo ? "vivo" : "por_empezar";
-        const badge = esVivo
-          ? `<span class="badge-vivo">● EN VIVO</span>`
-          : `<span class="badge-hoy">HOY</span>`;
-
-        const marcadorLineas = esVivo
-          ? construirMarcadorLineas(ev.status, homeN, awayN, homeScore, awayScore, false)
-          : [];
-
-        const pulsoVivo = esVivo
-          ? calcularPulsoEnVivo(ev, ev.status, homeN, awayN, homeScore, awayScore, mercados, ligaN)
-          : null;
-
-        sincronizarHistorialConEvento(
-          eventId,
-          ligaN,
-          `${awayN} vs ${homeN}`,
-          fechaTexto,
-          estadoTag,
-          esFinal,
-          homeN,
-          awayN,
-          homeScore,
-          awayScore,
-          mercados
-        );
-
-        if (!esFinal) {
-          dest.push({
-            eventId,
-            liga: ligaN,
-            partido: `${awayN} vs ${homeN}`,
-            recordTexto: `${awayN} (${aRec ? aRec.texto : "s/r"}) • ${homeN} (${hRec ? hRec.texto : "s/r"})`,
-            fecha: fechaTexto,
-            timestamp,
-            estadoTag,
-            badge,
-            marcadorLineas,
-            pulsoVivo,
-            mercados,
-            maxPct: mercados.maxPct
-          });
-          sum++;
-        }
-      }
-      return sum;
-    }
-
-    async function cargarPartidos() {
-      if (cargandoAhora) return;
-      cargandoAhora = true;
-      const estado = document.getElementById("estado");
-      if (estado) estado.textContent = "Consultando NBA y NCAA de hoy...";
-      const nuevas = [];
-      const fuentes = [
-        { url: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard", liga: "NBA" },
-        { url: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard", liga: "NCAA Baloncesto" }
-      ];
-      let rev = 0, errRed = 0;
-      const vistos = new Set();
-      const resp = [...predicciones];
-      try {
-        const resArr = await Promise.all(fuentes.map(async f => {
-          try {
-            return { ok: true, f, data: await obtenerEventos(f.url) };
-          } catch (_) {
-            errRed++;
-            return { ok: false, f, data: null };
-          }
-        }));
-        for (const r of resArr) {
-          if (r.ok && r.data) rev += agregarEventosEspn(r.data.events, r.f.liga, nuevas, vistos);
-        }
-        predicciones = nuevas.length ? nuevas : resp;
-        actualizarPuntosRojosEnVivo();
         guardarHistorial();
-        const hora = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        if (estado) {
-          estado.textContent = (errRed === fuentes.length && !nuevas.length)
-            ? `Sin respuesta de ESPN (${hora}) — reintenta o revisa conexión.`
-            : `Actualizado (${hora}): ${rev} partidos activos de hoy (NBA y NCAA) • ${ticketsHistorial.length} tickets en historial`;
-        }
-        if (estadoSeleccionado === "historial") renderizarHistorial();
-        else filtrar();
-        if (document.getElementById("panelCombinadas").classList.contains("activo")) generarCombinadas();
-      } finally {
-        cargandoAhora = false;
-      }
-    }
-
-    function generarCombinadas() {
-      const panel = document.getElementById("panelCombinadas");
-      const cont = document.getElementById("listaCombinadas");
-      const min = Number(document.getElementById("filtroMinimo").value);
-      const ligaSel = document.getElementById("filtroLiga").value;
-      const merc = document.getElementById("filtroMercado").value;
-      panel.classList.add("activo");
-      const cand = [];
-      for (const p of predicciones) {
-        if (!cumpleFiltroEstado(p) || !coincideFiltroLiga(p.liga, ligaSel)) continue;
-        for (const op of [p.mercados.principal, ...p.mercados.extras]) {
-          if ((merc === "Todos" || op.tipo === merc) && op.pct >= min) {
-            const mod = obtenerModuloLiga(p.liga);
-            cand.push({ idPartido: `${p.liga}|${p.partido}`, partido: p.partido, liga: mod.etiquetaCorta, mercado: op.label, pct: op.pct });
-          }
-        }
-      }
-      cand.sort((a, b) => b.pct - a.pct);
-      const unicos = [], usados = new Set();
-      for (const c of cand) {
-        if (!usados.has(c.idPartido)) { unicos.push(c); usados.add(c.idPartido); }
-      }
-      if (unicos.length < 2) {
-        cont.innerHTML = `<div class="comb-card">No hay suficientes partidos distintos con ${min}% o más.</div>`;
+        cambiarTabEstado("historial");
         return;
       }
-      const duplas = [];
-      for (let i = 0; i < unicos.length; i++) {
-        for (let j = i + 1; j < unicos.length; j++) {
-          duplas.push({ a: unicos[i], b: unicos[j], probCombinada: Number((((unicos[i].pct / 100) * (unicos[j].pct / 100)) * 100).toFixed(1)) });
-        }
-      }
-      duplas.sort((x, y) => y.probCombinada - x.probCombinada);
-      cont.innerHTML = duplas.slice(0, 6).map((d, idx) => `<div class="comb-card"><div class="comb-top"><span class="comb-tag">COMBINADA #${idx + 1}</span><span class="${d.probCombinada >= 70 ? "comb-pct meta-alta" : "comb-pct"}">${d.probCombinada}% est.</span></div><div class="pata"><div class="pata-partido">${d.a.partido}</div><div class="pata-detalle"><span>${d.a.liga} • ${d.a.mercado}</span><span class="pata-pct">${d.a.pct}%</span></div></div><div class="pata"><div class="pata-partido">${d.b.partido}</div><div class="pata-detalle"><span>${d.b.liga} • ${d.b.mercado}</span><span class="pata-pct">${d.b.pct}%</span></div></div></div>`).join("");
-    }
 
-    function cerrarCombinadas() {
-      document.getElementById("panelCombinadas").classList.remove("activo");
-      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("activo"));
-      const navB = document.getElementById("nav-basquet");
-      if (navB) navB.classList.add("activo");
-    }
-
-    function obtenerManoPick(p, op) {
-      if (p.estadoTag !== "vivo" || !p.pulsoVivo) return "";
-      if (op.tipo === "Ganador") return `<span class="mano-pick" title="Estado en vivo">${p.pulsoVivo.manoGan}</span>`;
-      if (op.tipo === "Puntos") return `<span class="mano-pick" title="Estado en vivo">${p.pulsoVivo.manoTot}</span>`;
-      return "";
-    }
-
-    function renderizarMarcadorLineas(lineas) {
-      if (!Array.isArray(lineas) || !lineas.length) return "";
-      return `<div class="marcador-vivo">${lineas.map(l => `<div class="mv-linea">${l}</div>`).join("")}</div>`;
-    }
-
-    function renderizarEstimado(p) {
-      const est = p.mercados && p.mercados.estimadoInfo;
-      if (!est) return "";
-      return `<div class="estimado-box"><div class="estimado-top"><span>📊 ${est.resumen}</span><span>Radar</span></div><div class="estimado-equipos">${est.equipos}</div></div>`;
-    }
-
-    function renderizarTarjeta(p, min, mercSel) {
-      const mod = obtenerModuloLiga(p.liga);
-      const todas = [p.mercados.principal, ...p.mercados.extras];
-      let pri = p.mercados.principal;
-      let ext = p.mercados.extras;
-      if (mercSel !== "Todos") {
-        const c = todas.find(o => o.tipo === mercSel && o.pct >= min) || todas.find(o => o.tipo === mercSel);
-        if (c) { pri = c; ext = todas.filter(o => o !== c); }
-      }
-      const pulsoHtml = (p.estadoTag === "vivo" && p.pulsoVivo)
-        ? `<div class="pulso-vivo ${p.pulsoVivo.claseEstado}"><span>${p.pulsoVivo.resumenGeneral}</span><span class="pulso-mano">${p.pulsoVivo.manoGeneral}</span></div>`
-        : "";
-      return `<div class="${p.estadoTag === "vivo" ? "card en-vivo" : "card"}"><div><div class="meta"><span><span class="liga-pill ${mod.claseBadge}">${mod.etiquetaCorta}</span>${p.fecha}</span>${p.badge}</div><div class="partido">${p.partido}</div><div class="record">${p.recordTexto}</div>${renderizarEstimado(p)}${renderizarMarcadorLineas(p.marcadorLineas)}${pulsoHtml}<div class="principal"><div><div class="mercado-titulo">${pri.label}${obtenerManoPick(p, pri)}</div><div class="mercado-sub">${pri.sub || `Selección inicial (${pri.tipo})`}</div></div><div class="${pri.pct >= 70 ? "pct pct-alto" : "pct"}">${pri.pct}%</div></div></div><div class="extras">${ext.map(e => `<div class="extra-item"><div><span>${e.label}${obtenerManoPick(p, e)}</span>${e.sub ? `<span class="extra-sub">${e.sub}</span>` : ""}</div><span class="${e.pct >= min ? "extra-pct extra-top" : "extra-pct"}">${e.pct}%</span></div>`).join("")}</div></div>`;
-    }
-
-    function filtrar() {
-      const ligaSel = document.getElementById("filtroLiga").value;
-      const merc = document.getElementById("filtroMercado").value;
-      const min = Number(document.getElementById("filtroMinimo").value);
-      const orden = document.getElementById("ordenLista").value;
-      const txt = document.getElementById("busqueda").value.toLowerCase().trim();
-      const cont = document.getElementById("contenedorSecciones");
-      const base = predicciones.filter(p => {
-        if (!coincideFiltroLiga(p.liga, ligaSel)) return false;
-        if (txt && !p.partido.toLowerCase().includes(txt) && !p.liga.toLowerCase().includes(txt)) return false;
-        if (merc === "Todos") return p.maxPct >= min;
-        if (merc === "Ganador") return p.mercados.principal.pct >= min;
-        return p.mercados.extras.some(e => e.tipo === merc && e.pct >= min);
-      });
-      const vivos = base.filter(p => p.estadoTag === "vivo");
-      const prox = base.filter(p => p.estadoTag !== "vivo");
-      document.getElementById("cnt-todos").textContent = base.length;
-      document.getElementById("cnt-vivo").textContent = vivos.length;
-      document.getElementById("cnt-prox").textContent = prox.length;
-      const ord = arr => [...arr].sort((a, b) => orden === "hora" ? a.timestamp - b.timestamp : b.maxPct - a.maxPct);
-      const sec = (tit, l, vac) => {
-        const s = ord(l);
-        return `<section class="seccion"><h2 class="seccion-titulo">${tit} <span class="pill-count">${s.length}</span></h2>${s.length ? `<div class="cards">${s.map(p => renderizarTarjeta(p, min, merc)).join("")}</div>` : `<div class="vacio">${vac}</div>`}</section>`;
+      const nuevoTicket = {
+        id: `${p.id}_${Date.now()}`,
+        eventoId: p.id,
+        liga: p.liga,
+        partido: `${p.away} @ ${p.home}`,
+        horaTexto: p.horaTexto,
+        estado: "pendiente",
+        marcadorResumen: p.marcadorVivo ? `${p.away} ${p.ptsAway} - ${p.home} ${p.ptsHome}` : "Aún no inicia",
+        picks: picks60
       };
-      cont.innerHTML = estadoSeleccionado === "vivo"
-        ? sec("En Vivo Ahora", vivos, "Sin partidos en vivo.")
-        : estadoSeleccionado === "por_empezar"
-          ? sec("Por Empezar", prox, "Sin próximos partidos.")
-          : sec("En Vivo Ahora", vivos, "Sin partidos en vivo.") + sec("Por Empezar", prox, "Sin próximos partidos.");
-    }
 
-    function marcarManualPick(eventId, subtipo, nuevoEstado) {
-      const ticket = ticketsHistorial.find(t => t.eventId === eventId);
-      if (!ticket) return;
-      const pick = ticket.picks.find(p => p.subtipo === subtipo);
-      if (!pick) return;
-      pick.estado = nuevoEstado;
-      pick.manual = true;
-      const refMarcador = ticket.marcadorResumen ? ` • ${ticket.marcadorResumen}` : "";
-      pick.resultadoReal = nuevoEstado === "acierto"
-        ? `👍 Acertó: ${pick.label}${refMarcador}`
-        : `👎 Falló: ${pick.label}${refMarcador}`;
-      recalcularEstadoTicket(ticket);
+      if (p.finalizado) {
+        for (const pk of nuevoTicket.picks) {
+          const res = evaluarPickContraResultado(pk, p);
+          pk.estado = res.estado;
+          pk.detalleResultado = res.detalle;
+        }
+        recalcularEstadoTicket(nuevoTicket);
+      }
+
+      ticketsHistorial.unshift(nuevoTicket);
       guardarHistorial();
-      renderizarHistorial();
+      cambiarTabEstado("historial");
     }
 
-    function eliminarTicketHistorial(eventId) {
-      ticketsHistorial = ticketsHistorial.filter(t => t.eventId !== eventId);
+    function marcarPickManual(ticketId, pickIdx, nuevoEstado) {
+      const t = ticketsHistorial.find(item => item.id === ticketId);
+      if (!t || !t.picks || !t.picks[pickIdx]) return;
+      t.picks[pickIdx].estado = nuevoEstado;
+      t.picks[pickIdx].detalleResultado = nuevoEstado === "acierto" ? "Marcado manualmente como acierto" : "Marcado manualmente como fallo";
+      recalcularEstadoTicket(t);
       guardarHistorial();
       renderizarHistorial();
     }
 
     function limpiarHistorial() {
-      if (!ticketsHistorial.length) return;
       ticketsHistorial = [];
       guardarHistorial();
       renderizarHistorial();
     }
 
-    function cambiarFiltroHistorial(est) {
-      filtroHistorialEstado = est;
+    function cambiarFiltroHistorial(nuevoFiltro) {
+      filtroHistorialEstado = nuevoFiltro;
       renderizarHistorial();
-    }
-
-    function calcCat(tipo) {
-      const resueltos = [];
-      for (const t of ticketsHistorial) {
-        for (const p of (t.picks || [])) {
-          if (p.tipo === tipo && (p.estado === "acierto" || p.estado === "fallo")) resueltos.push(p);
-        }
-      }
-      if (!resueltos.length) return "—";
-      const ok = resueltos.filter(p => p.estado === "acierto").length;
-      return `${Math.round((ok / resueltos.length) * 100)}% (${ok}/${resueltos.length})`;
     }
 
     function renderizarHistorial() {
       const cont = document.getElementById("contenedorSecciones");
-      let ok = 0, bad = 0, pend = 0;
-      for (const t of ticketsHistorial) {
-        for (const p of (t.picks || [])) {
-          if (p.estado === "acierto") ok++;
-          else if (p.estado === "fallo") bad++;
-          else pend++;
+      if (!cont) return;
+
+      const filtrados = ticketsHistorial.filter(t => {
+        if (filtroHistorialEstado === "Todos") return true;
+        return t.estado === filtroHistorialEstado;
+      });
+
+      const totalTickets = ticketsHistorial.length;
+      const aciertos = ticketsHistorial.filter(t => t.estado === "acierto").length;
+      const fallos = ticketsHistorial.filter(t => t.estado === "fallo").length;
+      const pendientes = ticketsHistorial.filter(t => t.estado === "pendiente").length;
+      const cerrados = aciertos + fallos;
+      const pctAcierto = cerrados > 0 ? Math.round((aciertos / cerrados) * 100) : 0;
+
+      const statsHtml = `
+        <div class="resumen-hist">
+          <div class="stat-box"><div class="stat-label">Tickets</div><div class="stat-val">${totalTickets}</div></div>
+          <div class="stat-box"><div class="stat-label">Aciertos</div><div class="stat-val ok">${aciertos}</div></div>
+          <div class="stat-box"><div class="stat-label">Fallos</div><div class="stat-val">${fallos}</div></div>
+          <div class="stat-box"><div class="stat-label">Pendientes</div><div class="stat-val pend">${pendientes}</div></div>
+          <div class="stat-box"><div class="stat-label">Efectividad</div><div class="stat-val">${pctAcierto}%</div></div>
+        </div>
+        <div class="hist-toolbar">
+          <div class="hist-filtros">
+            <button class="btn-sec" onclick="cambiarFiltroHistorial('Todos')">Todos (${totalTickets})</button>
+            <button class="btn-sec" onclick="cambiarFiltroHistorial('acierto')">Aciertos (${aciertos})</button>
+            <button class="btn-sec" onclick="cambiarFiltroHistorial('fallo')">Fallos (${fallos})</button>
+            <button class="btn-sec" onclick="cambiarFiltroHistorial('pendiente')">Pendientes (${pendientes})</button>
+          </div>
+          <button class="btn-danger" onclick="limpiarHistorial()">Limpiar historial</button>
+        </div>
+      `;
+
+      if (!filtrados.length) {
+        cont.innerHTML = statsHtml + `<div class="vacio">No hay registros en el historial con este filtro.</div>`;
+        return;
+      }
+
+      const listaHtml = filtrados.map(t => {
+        const mod = obtenerModuloLiga(t.liga);
+        const picksHtml = (t.picks || []).map((pk, idx) => {
+          const claseRes = pk.estado === "acierto" ? "ok-txt" : pk.estado === "fallo" ? "bad-txt" : "";
+          return `
+            <div class="hist-pick-row">
+              <div class="hist-pick-main">
+                <div class="hist-pick">${pk.label} (${pk.pct}%)</div>
+                <div class="hist-real ${claseRes}">${pk.detalleResultado || "Pendiente de resultado"}</div>
+              </div>
+              <div class="hist-acciones">
+                <span class="estado-pill ${pk.estado}">${pk.estado.toUpperCase()}</span>
+                <button class="btn-sec btn-mini" onclick="marcarPickManual('${t.id}', ${idx}, 'acierto')">👍</button>
+                <button class="btn-sec btn-mini" onclick="marcarPickManual('${t.id}', ${idx}, 'fallo')">👎</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="hist-ticket ${t.estado}">
+            <div class="hist-cabecera">
+              <div>
+                <div class="hist-top"><span class="liga-pill ${mod.claseBadge}">${mod.etiquetaCorta}</span> ${t.horaTexto || ""}</div>
+                <div class="hist-partido">${t.partido}</div>
+                <div class="hist-marcador-resumen">${t.marcadorResumen || ""}</div>
+              </div>
+              <span class="estado-pill ${t.estado}">${t.estado.toUpperCase()}</span>
+            </div>
+            <div class="hist-picks-grid">${picksHtml}</div>
+          </article>
+        `;
+      }).join("");
+
+      cont.innerHTML = statsHtml + `<div class="hist-lista">${listaHtml}</div>`;
+    }
+
+    function obtenerPartidosFiltrados() {
+      const ligaSel = (document.getElementById("filtroLiga") && document.getElementById("filtroLiga").value) || "Todas";
+      const mercadoSel = (document.getElementById("filtroMercado") && document.getElementById("filtroMercado").value) || "Todos";
+      const minSel = Math.max(60, Number((document.getElementById("filtroMinimo") && document.getElementById("filtroMinimo").value) || 60));
+      const ordenSel = (document.getElementById("ordenLista") && document.getElementById("ordenLista").value) || "probabilidad";
+      const query = normalizarTexto(document.getElementById("busqueda") && document.getElementById("busqueda").value);
+
+      const lista = predicciones.filter(p => {
+        if (!cumpleReglaBase60(p)) return false;
+        if (!cumpleFiltroEstado(p)) return false;
+        if (!coincideFiltroLiga(p.liga, ligaSel)) return false;
+
+        let pctAplicable = 0;
+        if (mercadoSel === "Ganador") {
+          pctAplicable = (p.principal && p.principal.tipo === "Ganador" && p.principal.pct >= minSel) ? p.principal.pct : 0;
+        } else if (mercadoSel === "Puntos") {
+          const extrasPts = (p.extras || []).filter(e => e.tipo === "Puntos" && e.pct >= minSel).map(e => e.pct);
+          pctAplicable = extrasPts.length ? Math.max(...extrasPts) : 0;
+        } else {
+          const altos = [p.principal, ...(p.extras || [])].filter(pk => pk && pk.pct >= minSel);
+          pctAplicable = altos.length ? Math.max(...altos.map(pk => pk.pct)) : 0;
+        }
+
+        if (pctAplicable < minSel) return false;
+
+        if (query) {
+          const textoBusqueda = normalizarTexto(
+            `${p.home} ${p.away} ${p.liga} ${(p.principal && p.principal.label) || ""}`
+          );
+          if (!textoBusqueda.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      lista.sort((a, b) => {
+        if (ordenSel === "hora") {
+          return (a.inicioMs || 0) - (b.inicioMs || 0);
+        }
+        const pa = mercadoSel === "Ganador"
+          ? ((a.principal && a.principal.pct) || 0)
+          : mercadoSel === "Puntos"
+            ? Math.max(0, ...(a.extras || []).map(e => e.pct))
+            : a.maxPct;
+        const pb = mercadoSel === "Ganador"
+          ? ((b.principal && b.principal.pct) || 0)
+          : mercadoSel === "Puntos"
+            ? Math.max(0, ...(b.extras || []).map(e => e.pct))
+            : b.maxPct;
+        return pb - pa;
+      });
+
+      return lista;
+    }
+
+    function generarCombinadas() {
+      const panel = document.getElementById("panelCombinadas");
+      const cont = document.getElementById("listaCombinadas");
+      if (!panel || !cont) return;
+
+      const base = obtenerPartidosFiltrados();
+      const picks = [];
+      for (const p of base) {
+        if (!cumpleReglaBase60(p)) continue;
+        if (p.principal && p.principal.pct >= 60) {
+          picks.push({ eventoId: p.id, partido: `${p.away} @ ${p.home}`, liga: p.liga, label: p.principal.label, pct: p.principal.pct });
+        }
+        for (const ex of p.extras || []) {
+          if (ex && ex.pct >= 60) {
+            picks.push({ eventoId: p.id, partido: `${p.away} @ ${p.home}`, liga: p.liga, label: ex.label, pct: ex.pct });
+          }
         }
       }
-      const tot = ok + bad, ef = tot > 0 ? `${Math.round((ok / tot) * 100)}%` : "0%";
-      const fil = ticketsHistorial.filter(t => filtroHistorialEstado === "Todos" ? true : t.estado === filtroHistorialEstado);
 
-      cont.innerHTML = `<section class="seccion"><h2 class="seccion-titulo">Rendimiento y Verificación (Palabra Inicial vs Final) <span class="pill-count">${ticketsHistorial.length}</span></h2><div class="resumen-hist"><div class="stat-box"><div class="stat-label">Efectividad Global</div><div class="stat-val ok">${ef}</div></div><div class="stat-box"><div class="stat-label">Aciertos / Fallos</div><div class="stat-val">${ok} / ${bad}</div></div><div class="stat-box"><div class="stat-label">Pendientes</div><div class="stat-val pend">${pend}</div></div><div class="stat-box"><div class="stat-label">Ganador Final</div><div class="stat-val" style="font-size:16px;margin-top:8px;">${calcCat("Ganador")}</div></div><div class="stat-box"><div class="stat-label">Puntos al Finalizar</div><div class="stat-val" style="font-size:16px;margin-top:8px;">${calcCat("Puntos")}</div></div></div><div class="hist-toolbar"><div class="hist-filtros"><button class="btn-sec" onclick="cambiarFiltroHistorial('Todos')">Todos (${ticketsHistorial.length})</button><button class="btn-sec" onclick="cambiarFiltroHistorial('acierto')">Acertados (${ticketsHistorial.filter(t => t.estado === 'acierto').length})</button><button class="btn-sec" onclick="cambiarFiltroHistorial('fallo')">Fallados (${ticketsHistorial.filter(t => t.estado === 'fallo').length})</button><button class="btn-sec" onclick="cambiarFiltroHistorial('pendiente')">Pendientes (${ticketsHistorial.filter(t => t.estado === 'pendiente').length})</button></div><button class="btn-danger" onclick="limpiarHistorial()">Limpiar historial</button></div><div class="hist-lista">${fil.length ? fil.map(t => {
-        const mod = obtenerModuloLiga(t.liga);
-        const resOk = (t.picks || []).filter(p => p.estado === "acierto").length;
-        const totalPicks = (t.picks || []).length;
-        const badgeTicket = t.estado === "acierto" ? "👍 TICKET ACERTADO" : t.estado === "fallo" ? "👎 CON FALLOS" : "⏳ EN SEGUIMIENTO";
-        return `<div class="hist-ticket ${t.estado}"><div class="hist-cabecera"><div><div class="hist-top"><span class="liga-pill ${mod.claseBadge}">${mod.etiquetaCorta}</span> ${t.liga} • ${t.fechaPartido} • Guardado: ${t.fechaGuardado} • Aciertos: ${resOk}/${totalPicks}</div><div class="hist-partido">${t.partido}</div>${t.marcadorResumen ? `<div class="hist-marcador-resumen">${t.marcadorResumen}</div>` : ""}</div><div class="hist-acciones"><span class="estado-pill ${t.estado}">${badgeTicket}</span><button class="btn-danger btn-mini" onclick="eliminarTicketHistorial('${t.eventId}')">🗑 Borrar partido</button></div></div><div class="hist-picks-grid">${(t.picks || []).map(pk => {
-          const claseTxt = pk.estado === "acierto" ? "hist-real ok-txt" : pk.estado === "fallo" ? "hist-real bad-txt" : "hist-real";
-          return `<div class="hist-pick-row"><div class="hist-pick-main"><div class="hist-pick">Palabra inicial: ${pk.label} (${pk.pct}%)</div><div class="${claseTxt}">${pk.resultadoReal}</div></div><div class="hist-acciones"><span class="estado-pill ${pk.estado}">${pk.estado === "acierto" ? "👍 ACERTÓ" : pk.estado === "fallo" ? "👎 FALLÓ" : "⏳ PENDIENTE"}</span><button class="btn-sec btn-mini" onclick="marcarManualPick('${t.eventId}','${pk.subtipo}','acierto')">👍 OK</button><button class="btn-sec btn-mini" onclick="marcarManualPick('${t.eventId}','${pk.subtipo}','fallo')">👎 MAL</button></div></div>`;
-        }).join("")}</div></div>`;
-      }).join("") : `<div class="vacio">Aún no hay tickets en esta vista del historial.</div>`}</div></section>`;
+      const pares = [];
+      for (let i = 0; i < picks.length; i++) {
+        for (let j = i + 1; j < picks.length; j++) {
+          if (picks[i].eventoId === picks[j].eventoId) continue;
+          const probConjunta = Math.round((picks[i].pct / 100) * (picks[j].pct / 100) * 100);
+          pares.push({ a: picks[i], b: picks[j], probConjunta });
+        }
+      }
+
+      pares.sort((x, y) => y.probConjunta - x.probConjunta);
+      const top = pares.slice(0, 6);
+
+      if (!top.length) {
+        cont.innerHTML = `<div class="vacio">No hay suficientes selecciones de 60%+ en NBA y NCAA para armar combinadas con el filtro actual.</div>`;
+      } else {
+        cont.innerHTML = top.map((c, idx) => `
+          <div class="comb-card">
+            <div class="comb-top">
+              <span class="comb-tag">COMBINADA #${idx + 1}</span>
+              <span class="comb-pct ${c.probConjunta >= 45 ? "meta-alta" : ""}">${c.probConjunta}% estim.</span>
+            </div>
+            <div class="pata">
+              <div class="pata-partido">${c.a.partido}</div>
+              <div class="pata-detalle"><span>${c.a.label}</span><span class="pata-pct">${c.a.pct}%</span></div>
+            </div>
+            <div class="pata">
+              <div class="pata-partido">${c.b.partido}</div>
+              <div class="pata-detalle"><span>${c.b.label}</span><span class="pata-pct">${c.b.pct}%</span></div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      panel.classList.add("activo");
+    }
+
+    function cerrarCombinadas() {
+      const panel = document.getElementById("panelCombinadas");
+      if (panel) panel.classList.remove("activo");
+      const navComb = document.getElementById("nav-combinadas");
+      if (navComb) navComb.classList.remove("activo");
+    }
+
+    function renderTarjetaPartido(p) {
+      const mod = obtenerModuloLiga(p.liga);
+      const badgeHtml = p.enVivo
+        ? `<span class="badge-vivo">EN VIVO</span>`
+        : p.finalizado
+          ? `<span class="badge-prox">FINAL</span>`
+          : `<span class="badge-hoy">${p.horaCorta || "HOY"}</span>`;
+
+      const pulso = evaluarPulsoEnVivo(p);
+      const pulsoHtml = pulso
+        ? `<div class="pulso-vivo ${pulso.clase}"><span>${pulso.texto}</span></div>`
+        : "";
+
+      const marcadorHtml = p.marcadorVivo
+        ? `<div class="marcador-vivo">${p.marcadorVivo}</div>`
+        : "";
+
+      const picks60 = [p.principal, ...(p.extras || [])].filter(pk => pk && pk.pct >= 60);
+      const principalVisible = picks60[0] || p.principal;
+      const secundariaVisible = picks60[1] || null;
+
+      const pctClase = principalVisible.pct >= 65 ? "pct pct-alto" : "pct";
+      const cierreTexto = p.estimadoInfo ? p.estimadoInfo.resumen : "";
+      const casaTexto = p.lineaCasa ? `${p.lineaCasa} pts` : "";
+
+      const secundariaHtml = secundariaVisible
+        ? `<div class="linea-secundaria">
+             <span>${secundariaVisible.label}</span>
+             <span class="extra-pct ${secundariaVisible.pct >= 65 ? "extra-top" : ""}">${secundariaVisible.pct}%</span>
+           </div>`
+        : "";
+
+      return `
+        <article class="card ${p.enVivo ? "en-vivo" : ""} ${p.maxPct >= 65 ? "pick-fuerte" : ""}">
+          <div>
+            <div class="meta">
+              <div class="meta-izq"><span class="liga-pill ${mod.claseBadge}">${mod.etiquetaCorta}</span>${p.horaTexto || ""}</div>
+              ${badgeHtml}
+            </div>
+            <div class="partido">${p.away} @ ${p.home}</div>
+            <div class="resumen-claro">
+              <div><strong>Descanso:</strong> ${p.descansoTexto || "Sin novedades"}</div>
+              ${cierreTexto ? `<div><strong>Cierre:</strong> ${cierreTexto}</div>` : ""}
+              ${casaTexto ? `<div><strong>Línea casa:</strong> ${casaTexto}</div>` : ""}
+            </div>
+            ${marcadorHtml}
+            ${pulsoHtml}
+            <div class="principal">
+              <div>
+                <div class="mercado-titulo">${principalVisible.label}</div>
+                <div class="mercado-sub">${principalVisible.sub}</div>
+              </div>
+              <div class="${pctClase}">${principalVisible.pct}%</div>
+            </div>
+            ${secundariaHtml}
+          </div>
+          <div class="card-footer">
+            <button class="btn-sec" onclick="registrarEnHistorial(predicciones.find(x => x.id === '${p.id}'))">Guardar en historial</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function filtrar() {
+      if (estadoSeleccionado === "historial") {
+        renderizarHistorial();
+        return;
+      }
+
+      const cont = document.getElementById("contenedorSecciones");
+      if (!cont) return;
+
+      const lista = obtenerPartidosFiltrados();
+      const vivos = lista.filter(p => p.enVivo);
+      const resto = lista.filter(p => !p.enVivo);
+
+      let html = "";
+      if (estadoSeleccionado !== "por_empezar" && vivos.length) {
+        html += `
+          <section class="seccion">
+            <h2 class="seccion-titulo">En vivo <span class="pill-count">${vivos.length}</span></h2>
+            <div class="cards">${vivos.map(renderTarjetaPartido).join("")}</div>
+          </section>
+        `;
+      }
+      if (estadoSeleccionado !== "vivo" && resto.length) {
+        html += `
+          <section class="seccion">
+            <h2 class="seccion-titulo">${estadoSeleccionado === "por_empezar" ? "Por empezar" : "Partidos y proyecciones (60%+)"} <span class="pill-count">${resto.length}</span></h2>
+            <div class="cards">${resto.map(renderTarjetaPartido).join("")}</div>
+          </section>
+        `;
+      }
+
+      if (!html) {
+        html = `<div class="vacio">No hay partidos de 60%+ en NBA/NCAA con este filtro (prueba cambiando el mínimo a 60% o limpiando el buscador).</div>`;
+      }
+
+      cont.innerHTML = html;
+
+      if (document.getElementById("panelCombinadas").classList.contains("activo")) {
+        generarCombinadas();
+      }
+    }
+
+    function actualizarContadores() {
+      const ligaSel = (document.getElementById("filtroLiga") && document.getElementById("filtroLiga").value) || "Todas";
+      const baseLiga = predicciones.filter(p => cumpleReglaBase60(p) && coincideFiltroLiga(p.liga, ligaSel));
+      const cntTodos = document.getElementById("cnt-todos");
+      const cntVivo = document.getElementById("cnt-vivo");
+      const cntProx = document.getElementById("cnt-prox");
+      if (cntTodos) cntTodos.textContent = baseLiga.length;
+      if (cntVivo) cntVivo.textContent = baseLiga.filter(p => p.estadoTag === "vivo").length;
+      if (cntProx) cntProx.textContent = baseLiga.filter(p => p.estadoTag !== "vivo").length;
+      actualizarContadorHistorial();
+      actualizarPuntosRojosEnVivo();
+    }
+
+    async function fetchConTimeout(url) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function extraerEquiposJugaronAyer(dataAyer) {
+      const nombres = new Set();
+      const eventos = (dataAyer && dataAyer.events) || [];
+      for (const ev of eventos) {
+        const comp = ev && ev.competitions && ev.competitions[0];
+        const competidores = (comp && comp.competitors) || [];
+        for (const c of competidores) {
+          const n = formatearNombreEquipo(c.team, "");
+          if (n) nombres.add(normalizarTexto(n));
+        }
+      }
+      return nombres;
+    }
+
+    async function cargarPartidos() {
+      if (cargandoAhora) return;
+      cargandoAhora = true;
+      const st = document.getElementById("estado");
+      if (st) st.textContent = "Buscando partidos de 60%+ y descanso (B2B) en NBA y NCAA...";
+
+      try {
+        const ahora = new Date();
+        const ayer = new Date(ahora.getTime() - 24 * 60 * 60 * 1000);
+        const fechaParam = formatearFechaEspn(ahora);
+        const fechaAyerParam = formatearFechaEspn(ayer);
+        const fechaClave = ahora.toISOString().slice(0, 10);
+
+        const ligasConfig = [
+          {
+            liga: "NBA",
+            baseUrl: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+          },
+          {
+            liga: "NCAA Baloncesto",
+            baseUrl: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard"
+          },
+          {
+            liga: "NCAA Femenina",
+            baseUrl: "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard"
+          }
+        ];
+
+        const nuevos = [];
+
+        for (const ep of ligasConfig) {
+          if (!esLigaValida(ep.liga)) continue;
+          const mod = obtenerModuloLiga(ep.liga);
+          try {
+            let equiposAyer = new Set();
+            try {
+              const dataAyer = await fetchConTimeout(`${ep.baseUrl}?dates=${fechaAyerParam}`);
+              equiposAyer = extraerEquiposJugaronAyer(dataAyer);
+            } catch (_) {}
+
+            let data = await fetchConTimeout(`${ep.baseUrl}?dates=${fechaParam}`);
+            let eventos = (data && data.events) || [];
+
+            if (!eventos.length) {
+              data = await fetchConTimeout(ep.baseUrl);
+              eventos = (data && data.events) || [];
+            }
+
+            for (const ev of eventos) {
+              const comp = ev && ev.competitions && ev.competitions[0];
+              const competidores = (comp && comp.competitors) || [];
+              if (competidores.length < 2) continue;
+
+              const homeComp = competidores.find(c => c.homeAway === "home") || competidores[0];
+              const awayComp = competidores.find(c => c.homeAway === "away") || competidores[1];
+
+              const homeN = formatearNombreEquipo(homeComp.team, "Local");
+              const awayN = formatearNombreEquipo(awayComp.team, "Visitante");
+              const hRec = extraerWinRate(homeComp);
+              const aRec = extraerWinRate(awayComp);
+              const lineaCasa = extraerLineaCasa(ev, mod);
+
+              const homeB2B = equiposAyer.has(normalizarTexto(homeN));
+              const awayB2B = equiposAyer.has(normalizarTexto(awayN));
+
+              const statusObj = (comp && comp.status) || ev.status || {};
+              const stateType = (statusObj.type && statusObj.type.state) || "pre";
+              const enVivo = stateType === "in";
+              const finalizado = stateType === "post";
+              const estadoTag = enVivo ? "vivo" : finalizado ? "final" : "prox";
+
+              const fechaInicio = new Date(ev.date || Date.now());
+              const inicioMs = fechaInicio.getTime();
+              const horaCorta = fechaInicio.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+              const horaTexto = `${fechaInicio.toLocaleDateString([], { day: "2-digit", month: "short" })} • ${horaCorta}`;
+
+              const ptsHome = Number(homeComp.score);
+              const ptsAway = Number(awayComp.score);
+              const tieneMarcador = !isNaN(ptsHome) && !isNaN(ptsAway) && (enVivo || finalizado);
+              const marcadorVivo = tieneMarcador
+                ? `${awayN} ${ptsAway} - ${homeN} ${ptsHome} (${(statusObj.type && statusObj.type.shortDetail) || estadoTag.toUpperCase()})`
+                : null;
+
+              const idUnico = `${ep.liga}_${ev.id || (awayN + "_" + homeN + "_" + fechaClave)}`;
+              const base = obtenerProyeccionEstable(
+                idUnico,
+                homeN,
+                awayN,
+                ep.liga,
+                hRec,
+                aRec,
+                fechaClave,
+                lineaCasa,
+                { homeB2B, awayB2B }
+              );
+
+              if (base.maxPct < 60) continue;
+
+              nuevos.push({
+                id: idUnico,
+                liga: ep.liga,
+                home: homeN,
+                away: awayN,
+                inicioMs,
+                horaCorta,
+                horaTexto,
+                enVivo,
+                finalizado,
+                estadoTag,
+                statusObj,
+                ptsHome: tieneMarcador ? ptsHome : null,
+                ptsAway: tieneMarcador ? ptsAway : null,
+                marcadorVivo,
+                recordTexto: `${awayN} (${aRec ? aRec.texto : "N/D"}) vs ${homeN} (${hRec ? hRec.texto : "N/D"})`,
+                principal: base.principal,
+                extras: base.extras,
+                picksAltos: base.picksAltos,
+                maxPct: base.maxPct,
+                estimadoInfo: base.estimadoInfo,
+                descansoTexto: base.descansoTexto,
+                lineaCasa: base.lineaCasa
+              });
+            }
+          } catch (err) {
+            console.warn("Error cargando " + ep.liga + ":", err);
+          }
+        }
+
+        predicciones = nuevos.filter(cumpleReglaBase60);
+        sincronizarHistorialConPartidos();
+        actualizarContadores();
+        filtrar();
+
+        if (st) {
+          const horaActual = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          st.textContent = `Actualizado a las ${horaActual} — ${predicciones.length} partidos de 60%+ en NBA y NCAA (${fechaParam}).`;
+        }
+      } catch (err) {
+        if (st) st.textContent = "Reintentando conexión con datos de ESPN...";
+      } finally {
+        cargandoAhora = false;
+      }
     }
 
     function toggleAuto() {
       autoActivo = !autoActivo;
-      const b = document.getElementById("btnAuto");
-      const ea = document.getElementById("estadoAuto");
+      const btn = document.getElementById("btnAuto");
+      const stAuto = document.getElementById("estadoAuto");
       if (autoActivo) {
-        b.textContent = "Auto: ON (15s)";
-        b.className = "btn-auto-on";
-        ea.textContent = "Auto-actualización activa cada 15 s";
-        iniciarAuto();
+        if (btn) { btn.textContent = "Auto: ON (15s)"; btn.className = "btn-auto-on"; }
+        if (stAuto) stAuto.textContent = "Auto-actualización activa cada 15 s";
+        iniciarIntervalo();
       } else {
-        b.textContent = "Auto: OFF";
-        b.className = "btn-auto-off";
-        ea.textContent = "Auto-actualización pausada";
-        if (intervaloAuto) clearInterval(intervaloAuto);
+        if (btn) { btn.textContent = "Auto: OFF"; btn.className = "btn-auto-off"; }
+        if (stAuto) stAuto.textContent = "Auto-actualización pausada";
+        detenerIntervalo();
       }
     }
 
-    function iniciarAuto() {
-      if (intervaloAuto) clearInterval(intervaloAuto);
-      intervaloAuto = setInterval(cargarPartidos, INTERVALO_MS);
+    function iniciarIntervalo() {
+      detenerIntervalo();
+      intervaloAuto = setInterval(() => {
+        if (autoActivo && estadoSeleccionado !== "historial") {
+          cargarPartidos();
+        }
+      }, INTERVALO_MS);
+    }
+
+    function detenerIntervalo() {
+      if (intervaloAuto) {
+        clearInterval(intervaloAuto);
+        intervaloAuto = null;
+      }
     }
 
     actualizarContadorHistorial();
-    filtrar();
     cargarPartidos();
-    iniciarAuto();
+    iniciarIntervalo();
   </script>
 </body>
 </html>
