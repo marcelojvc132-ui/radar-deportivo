@@ -158,7 +158,6 @@
     .pata-detalle { color: #94a3b8; font-size: 11px; margin-top: 2px; display: flex; justify-content: space-between; }
     .pata-pct { color: #38bdf8; font-weight: bold; }
 
-    /* Tickers compactos, claros y legibles (hasta 4 en fila en escritorio) */
     .cards {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -378,7 +377,7 @@
         <div class="header">
           <div>
             <h1 id="tituloPrincipal">Súper Radar — NBA y NCAA</h1>
-            <p class="sub" id="subtituloPrincipal">NBA y NCAA (masculina y femenina) con 60%+, línea de casa cuando exista y descanso/B2B.</p>
+            <p class="sub" id="subtituloPrincipal">NBA y NCAA (masculina y femenina) con 60%+, historial de 48h, línea de casa y descanso/B2B.</p>
           </div>
           <div class="acciones-top">
             <button class="btn-refresh" onclick="cargarPartidos()">Actualizar ahora</button>
@@ -392,7 +391,7 @@
               <button id="tab-Todos" class="tab-btn activo" onclick="cambiarTabEstado('Todos')">Todos (<span id="cnt-todos">0</span>)</button>
               <button id="tab-vivo" class="tab-btn vivo-tab" onclick="cambiarTabEstado('vivo')">En vivo (<span id="cnt-vivo">0</span>)</button>
               <button id="tab-por_empezar" class="tab-btn" onclick="cambiarTabEstado('por_empezar')">Por empezar (<span id="cnt-prox">0</span>)</button>
-              <button id="tab-historial" class="tab-btn hist-tab" onclick="cambiarTabEstado('historial')">Historial (<span id="cnt-hist">0</span>)</button>
+              <button id="tab-historial" class="tab-btn hist-tab" onclick="cambiarTabEstado('historial')">Historial 48h (<span id="cnt-hist">0</span>)</button>
             </div>
             <div class="filtros-grid" id="barraFiltrosRadar">
               <select id="filtroLiga" onchange="sincronizarLigaDesdeSelect()">
@@ -421,7 +420,7 @@
 
           <div class="estado-barra">
             <span id="estado">Buscando partidos de 60%+ y descanso (B2B) en NBA y NCAA...</span>
-            <span id="estadoAuto">Auto-actualización activa cada 15 s</span>
+            <span id="estadoAuto">Auto-actualización activa cada 15 s • Historial 48h</span>
           </div>
 
           <section id="panelCombinadas" class="panel-combinadas">
@@ -467,8 +466,10 @@
 
     const STORAGE_KEY = "radar_basket_historial_v18";
     const SELLADOS_KEY = "radar_basket_sellados_v13";
+    const RETENCION_48H_MS = 48 * 60 * 60 * 1000;
     const INTERVALO_MS = 15000;
     const TIMEOUT_MS = 10000;
+
     let predicciones = [];
     let ticketsHistorial = cargarHistorial();
     let pronosticosSellados = cargarSellados();
@@ -478,7 +479,32 @@
     let intervaloAuto = null;
     let cargandoAhora = false;
 
-    // Motor interno oculto de EV + Criterio de Kelly (fraccionado y con tope)
+    function estaVigente48h(ts) {
+      const n = Number(ts);
+      if (!n || isNaN(n)) return true;
+      return (Date.now() - n) <= RETENCION_48H_MS;
+    }
+
+    function purgarExpirados48h() {
+      const antesHist = ticketsHistorial.length;
+      ticketsHistorial = ticketsHistorial.filter(t => estaVigente48h(t && t.creadoEn));
+      if (ticketsHistorial.length !== antesHist) {
+        guardarHistorial();
+      }
+
+      let borradosSellados = false;
+      for (const k of Object.keys(pronosticosSellados)) {
+        const item = pronosticosSellados[k];
+        if (item && item.selladoEn && !estaVigente48h(item.selladoEn)) {
+          delete pronosticosSellados[k];
+          borradosSellados = true;
+        }
+      }
+      if (borradosSellados) {
+        guardarSellados();
+      }
+    }
+
     function calcularEvKellyInterno(probPct, cuota, fraccion = 0.25, topePct = 4) {
       const p = Number(probPct) / 100;
       const o = Number(cuota);
@@ -541,7 +567,13 @@
     function cargarSellados() {
       try {
         const d = JSON.parse(localStorage.getItem(SELLADOS_KEY) || "{}");
-        return d && typeof d === "object" ? d : {};
+        if (!d || typeof d !== "object") return {};
+        const limpios = {};
+        for (const [k, val] of Object.entries(d)) {
+          if (val && val.selladoEn && !estaVigente48h(val.selladoEn)) continue;
+          limpios[k] = val;
+        }
+        return limpios;
       } catch (_) {
         return {};
       }
@@ -738,6 +770,8 @@
         const limpios = [];
         for (const t of p) {
           if (!esLigaValida(t.liga)) continue;
+          const creado = Number(t.creadoEn) || Date.now();
+          if ((Date.now() - creado) > RETENCION_48H_MS) continue;
           const mod = obtenerModuloLiga(t.liga);
           const picksFinales = (t.picks || []).filter(pk => {
             if (Number(pk.pct || 0) < 60) return false;
@@ -746,6 +780,7 @@
             return false;
           });
           if (picksFinales.length) {
+            t.creadoEn = creado;
             t.picks = picksFinales;
             recalcularEstadoTicket(t);
             limpios.push(t);
@@ -778,6 +813,8 @@
       const bf = document.getElementById("barraFiltrosRadar");
       if (bf) bf.style.display = n === "historial" ? "none" : "grid";
       if (n === "historial") {
+        purgarExpirados48h();
+        sincronizarHistorialConPartidos();
         cerrarCombinadas();
         renderizarHistorial();
       } else {
@@ -910,12 +947,25 @@
       const maxPct = picksAltos.length ? Math.max(...picksAltos.map(pk => pk.pct)) : 0;
       const descansoTexto = construirTextoDescanso(homeN, awayN, homeB2B, awayB2B);
 
-      return { principal, extras, picksAltos, maxPct, estimadoInfo, descansoTexto, lineaCasa: lineaCasaValida };
+      return {
+        principal,
+        extras,
+        picksAltos,
+        maxPct,
+        estimadoInfo,
+        descansoTexto,
+        lineaCasa: lineaCasaValida,
+        selladoEn: Date.now()
+      };
     }
 
     function obtenerProyeccionEstable(clavePartido, homeN, awayN, ligaN, hRec, aRec, fechaClave, lineaCasa, contexto) {
       if (pronosticosSellados[clavePartido]) {
         const cached = pronosticosSellados[clavePartido];
+        if (!cached.selladoEn) {
+          cached.selladoEn = Date.now();
+          guardarSellados();
+        }
         const altos = [cached.principal, ...(cached.extras || [])].filter(pk => pk && pk.pct >= 60);
         return {
           ...cached,
@@ -998,6 +1048,7 @@
     }
 
     function sincronizarHistorialConPartidos() {
+      purgarExpirados48h();
       let huboCambios = false;
       for (const t of ticketsHistorial) {
         const match = predicciones.find(p => p.id === t.eventoId);
@@ -1025,6 +1076,8 @@
 
     function registrarEnHistorial(p) {
       if (!p || !cumpleReglaBase60(p)) return;
+      purgarExpirados48h();
+
       const picks60 = [p.principal, ...(p.extras || [])]
         .filter(item => item && item.pct >= 60)
         .map(item => ({
@@ -1041,7 +1094,7 @@
 
       if (!picks60.length) return;
 
-      const existenteIdx = ticketsHistorial.findIndex(t => t.eventoId === p.id);
+      const existenteIdx = ticketsHistorial.findIndex(t => t.eventoId === p.id && estaVigente48h(t.creadoEn));
       if (existenteIdx >= 0) {
         const actual = ticketsHistorial[existenteIdx];
         actual.horaTexto = p.horaTexto;
@@ -1065,6 +1118,7 @@
         liga: p.liga,
         partido: `${p.away} @ ${p.home}`,
         horaTexto: p.horaTexto,
+        creadoEn: Date.now(),
         estado: "pendiente",
         marcadorResumen: p.marcadorVivo ? `${p.away} ${p.ptsAway} - ${p.home} ${p.ptsHome}` : "Aún no inicia",
         picks: picks60
@@ -1106,6 +1160,7 @@
     }
 
     function renderizarHistorial() {
+      purgarExpirados48h();
       const cont = document.getElementById("contenedorSecciones");
       if (!cont) return;
 
@@ -1123,7 +1178,7 @@
 
       const statsHtml = `
         <div class="resumen-hist">
-          <div class="stat-box"><div class="stat-label">Tickets</div><div class="stat-val">${totalTickets}</div></div>
+          <div class="stat-box"><div class="stat-label">Tickets (48h)</div><div class="stat-val">${totalTickets}</div></div>
           <div class="stat-box"><div class="stat-label">Aciertos</div><div class="stat-val ok">${aciertos}</div></div>
           <div class="stat-box"><div class="stat-label">Fallos</div><div class="stat-val">${fallos}</div></div>
           <div class="stat-box"><div class="stat-label">Pendientes</div><div class="stat-val pend">${pendientes}</div></div>
@@ -1141,12 +1196,16 @@
       `;
 
       if (!filtrados.length) {
-        cont.innerHTML = statsHtml + `<div class="vacio">No hay registros en el historial con este filtro.</div>`;
+        cont.innerHTML = statsHtml + `<div class="vacio">No hay registros en el historial de las últimas 48 horas con este filtro.</div>`;
         return;
       }
 
       const listaHtml = filtrados.map(t => {
         const mod = obtenerModuloLiga(t.liga);
+        const horasRestantes = t.creadoEn
+          ? Math.max(1, Math.ceil((RETENCION_48H_MS - (Date.now() - t.creadoEn)) / 3600000))
+          : 48;
+
         const picksHtml = (t.picks || []).map((pk, idx) => {
           const claseRes = pk.estado === "acierto" ? "ok-txt" : pk.estado === "fallo" ? "bad-txt" : "";
           return `
@@ -1168,7 +1227,7 @@
           <article class="hist-ticket ${t.estado}">
             <div class="hist-cabecera">
               <div>
-                <div class="hist-top"><span class="liga-pill ${mod.claseBadge}">${mod.etiquetaCorta}</span> ${t.horaTexto || ""}</div>
+                <div class="hist-top"><span class="liga-pill ${mod.claseBadge}">${mod.etiquetaCorta}</span> ${t.horaTexto || ""} • Restan ${horasRestantes}h</div>
                 <div class="hist-partido">${t.partido}</div>
                 <div class="hist-marcador-resumen">${t.marcadorResumen || ""}</div>
               </div>
@@ -1446,6 +1505,7 @@
     async function cargarPartidos() {
       if (cargandoAhora) return;
       cargandoAhora = true;
+      purgarExpirados48h();
       const st = document.getElementById("estado");
       if (st) st.textContent = "Buscando partidos de 60%+ y descanso (B2B) en NBA y NCAA...";
 
@@ -1552,11 +1612,11 @@
                 enVivo,
                 finalizado,
                 estadoTag,
+                estadoTexto: (statusObj.type && statusObj.type.shortDetail) || estadoTag.toUpperCase(),
                 statusObj,
                 ptsHome: tieneMarcador ? ptsHome : null,
                 ptsAway: tieneMarcador ? ptsAway : null,
                 marcadorVivo,
-                recordTexto: `${awayN} (${aRec ? aRec.texto : "N/D"}) vs ${homeN} (${hRec ? hRec.texto : "N/D"})`,
                 principal: base.principal,
                 extras: base.extras,
                 picksAltos: base.picksAltos,
@@ -1566,22 +1626,18 @@
                 lineaCasa: base.lineaCasa
               });
             }
-          } catch (err) {
-            console.warn("Error cargando " + ep.liga + ":", err);
-          }
+          } catch (_) {}
         }
 
-        predicciones = nuevos.filter(cumpleReglaBase60);
+        predicciones = nuevos;
         sincronizarHistorialConPartidos();
         actualizarContadores();
         filtrar();
 
-        if (st) {
-          const horaActual = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          st.textContent = `Actualizado a las ${horaActual} — ${predicciones.length} partidos de 60%+ en NBA y NCAA (${fechaParam}).`;
-        }
+        const horaAct = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        if (st) st.textContent = `Actualizado a las ${horaAct} • ${predicciones.length} partidos (60%+) • Historial 48h activo`;
       } catch (err) {
-        if (st) st.textContent = "Reintentando conexión con datos de ESPN...";
+        if (st) st.textContent = "Error temporal al consultar marcadores. Reintentando en el próximo ciclo...";
       } finally {
         cargandoAhora = false;
       }
@@ -1592,35 +1648,49 @@
       const btn = document.getElementById("btnAuto");
       const stAuto = document.getElementById("estadoAuto");
       if (autoActivo) {
-        if (btn) { btn.textContent = "Auto: ON (15s)"; btn.className = "btn-auto-on"; }
-        if (stAuto) stAuto.textContent = "Auto-actualización activa cada 15 s";
-        iniciarIntervalo();
+        if (btn) {
+          btn.textContent = "Auto: ON (15s)";
+          btn.className = "btn-auto-on";
+        }
+        if (stAuto) stAuto.textContent = "Auto-actualización activa cada 15 s • Historial 48h";
+        iniciarAuto();
+        cargarPartidos();
       } else {
-        if (btn) { btn.textContent = "Auto: OFF"; btn.className = "btn-auto-off"; }
-        if (stAuto) stAuto.textContent = "Auto-actualización pausada";
-        detenerIntervalo();
+        if (btn) {
+          btn.textContent = "Auto: OFF";
+          btn.className = "btn-auto-off";
+        }
+        if (stAuto) stAuto.textContent = "Auto-actualización pausada • Historial 48h";
+        detenerAuto();
       }
     }
 
-    function iniciarIntervalo() {
-      detenerIntervalo();
+    function iniciarAuto() {
+      detenerAuto();
       intervaloAuto = setInterval(() => {
-        if (autoActivo && estadoSeleccionado !== "historial") {
+        if (autoActivo && !document.hidden) {
           cargarPartidos();
         }
       }, INTERVALO_MS);
     }
 
-    function detenerIntervalo() {
+    function detenerAuto() {
       if (intervaloAuto) {
         clearInterval(intervaloAuto);
         intervaloAuto = null;
       }
     }
 
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && autoActivo) {
+        cargarPartidos();
+      }
+    });
+
+    purgarExpirados48h();
     actualizarContadorHistorial();
+    iniciarAuto();
     cargarPartidos();
-    iniciarIntervalo();
   </script>
 </body>
 </html>
